@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карлстад → Гамбург · Новий рік 2027 · by TsRK</title>
+<meta name="claude:search" content="Interactive travel planner in Ukrainian with a dark grid design and orange accents. Compares trains, night trains, buses, flights and a ferry from Sweden to Hamburg for chosen December and January dates, with live prices, a trip calculator, safety notes and a first-time flyer guide. Also known as a trip comparison or route calculator.">
+<meta name="theme-color" content="#111111">
+<style>
+:root{--bg:#111;--panel:#1b1b1b;--panel2:#232323;--line:rgba(255,255,255,.10);--txt:#fff;--mut:rgba(255,255,255,.62);--acc:#F13800;--ok:#3ecf8e;--warn:#ffb020;--bad:#ff5d5d;--r:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:"Codec Pro","CodecPro","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden;
+ background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:135px 135px;background-attachment:fixed}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+section{padding:76px 0;border-top:1px solid var(--line)}
+.eyebrow{color:var(--acc);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+h1,h2,h3{font-weight:800;line-height:1.05}
+h2{font-size:clamp(28px,5.4vw,46px);margin:10px 0 14px;background:linear-gradient(#fff,#A8A8A8);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:20px;margin:0 0 8px}
+.lead{color:var(--mut);max-width:64ch;font-size:17px}
+.hl{background:var(--acc);color:#fff;padding:0 .22em;border-radius:4px;-webkit-text-fill-color:#fff}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:var(--r);background:var(--acc);color:#fff;font-weight:800;text-decoration:none;font-size:15px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.ghost{background:transparent;border:1px solid var(--line);font-weight:700}
+.btn.ghost:hover{border-color:var(--acc)}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+/* progress + nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:80}
+nav.top{position:sticky;top:0;z-index:70;background:rgba(17,17,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 18px;max-width:1040px;margin:0 auto}
+nav.top .in::-webkit-scrollbar{display:none}
+nav.top a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:700;padding:7px 12px;border-radius:var(--r);color:var(--mut);transition:.2s}
+nav.top a:hover{color:#fff}
+nav.top a.act{background:var(--acc);color:#fff}
+/* hero */
+.hero{padding:54px 0 70px;position:relative;border-top:0}
+.by{display:flex;align-items:center;gap:14px;justify-content:center;font-weight:800;letter-spacing:.3em;font-size:13px;color:var(--mut);margin-bottom:34px}
+.by span{height:1px;width:64px;background:var(--line)}
+.hero h1{font-size:clamp(40px,9vw,92px);text-align:center;background:linear-gradient(#fff,#A8A8A8);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.hero h1 .hl{display:inline-block;transform:rotate(-1.5deg)}
+.hero p.sub{text-align:center;color:var(--mut);max-width:58ch;margin:22px auto 0;font-size:18px}
+.route{margin:38px auto 0;max-width:820px}
+.route svg{width:100%;height:auto;overflow:visible}
+.route .rl{fill:none;stroke:rgba(255,255,255,.22);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.route .rl.f{stroke:var(--acc);stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3.6s .4s ease forwards}
+.route .air{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.5;stroke-dasharray:5 6}
+.route text{fill:#fff;font-size:13px;font-weight:700}
+.route .nd{fill:#111;stroke:#fff;stroke-width:2}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}
+.stat b{display:block;font-size:clamp(26px,5vw,38px);font-weight:800;color:var(--acc);line-height:1}
+.stat span{font-size:13px;color:var(--mut)}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+/* warning banner */
+.warn{display:flex;gap:12px;background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.35);border-radius:8px;padding:14px 16px;margin-top:22px;color:#ffe2a8;font-size:15px}
+.warn svg{color:var(--warn);margin-top:3px}
+.note{display:flex;gap:12px;background:rgba(241,56,0,.07);border:1px solid rgba(241,56,0,.35);border-radius:8px;padding:14px 16px;margin-top:18px;font-size:15px}
+.note svg{color:var(--acc);margin-top:3px}
+/* control panel */
+.ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:26px}
+.ctl>*{min-width:0;max-width:100%}
+html,body{overflow-x:hidden;max-width:100%}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.chips,nav.top .in,.sc-wrap{width:0;min-width:100%;max-width:100%;-webkit-overflow-scrolling:touch}
+nav.top .in{max-width:1040px}
+.row-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.row-h b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.chip{flex:none;min-width:82px;padding:10px 10px;border:1px solid var(--line);background:var(--panel);border-radius:8px;text-align:center;transition:.2s;position:relative}
+.chip:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.chip .d{font-size:24px;font-weight:800;line-height:1}
+.chip .w{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.chip .p{font-size:12px;margin-top:6px;color:var(--ok);font-weight:700}
+.chip.sel{background:var(--acc);border-color:var(--acc)}
+.chip.sel .w,.chip.sel .p{color:#fff}
+.chip.sch::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
+.opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stepper button{width:38px;height:38px;font-size:20px;font-weight:800;background:var(--panel2)}
+.stepper button:hover{background:var(--acc)}
+.stepper output{min-width:38px;text-align:center;font-weight:800}
+label.f{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+input[type=number],select{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;font:inherit;max-width:100%}
+input[type=number]{width:84px}
+select{width:100%}
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 14px}
+.tab{padding:9px 14px;border:1px solid var(--line);border-radius:var(--r);font-weight:700;font-size:14px;color:var(--mut);transition:.2s;display:inline-flex;gap:7px;align-items:center}
+.tab:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.tab.on{background:#fff;color:#111;border-color:#fff}
+/* option cards */
+.list{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;transition:transform .2s,border-color .2s,background .2s;animation:pop .5s both}
+.opt:hover{transform:translateX(4px);border-color:var(--acc);background:var(--panel2)}
+.opt.dis{opacity:.55}
+.opt .ic{width:44px;height:44px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;font-size:22px;color:var(--acc)}
+.opt b{font-size:16px}
+.opt small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.opt .pr{text-align:right}
+.opt .pr b{font-size:22px;color:#fff}
+.opt .pr small{font-size:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:4px;background:var(--panel2);color:var(--mut);letter-spacing:.03em}
+.tag.g{background:rgba(62,207,142,.15);color:var(--ok)}
+.tag.o{background:var(--acc);color:#fff}
+.tag.w{background:rgba(255,176,32,.14);color:var(--warn)}
+.tag.r{background:rgba(255,93,93,.14);color:var(--bad)}
+
+.rt{position:relative;margin:14px 0 0;padding-left:46px}
+.rt::before{content:"";position:absolute;left:15px;top:14px;height:calc(var(--end,120px) - 14px);width:3px;background:rgba(255,255,255,.12);border-radius:2px}
+.rt .fill{position:absolute;left:15px;top:14px;height:calc(var(--end,120px) - 14px);width:3px;background:var(--acc);border-radius:2px;transform-origin:top;transform:scaleY(0);animation:rtfill 3.2s .2s ease-out forwards}
+.rt .dot{position:absolute;left:10px;top:8px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(241,56,0,.35);animation:rtmove 3.2s .2s ease-out forwards;z-index:2}
+.rs{position:relative;padding:0 0 18px;opacity:0;transform:translateX(10px);animation:rsin .45s forwards}
+.rs .nd{position:absolute;left:-46px;top:-2px;width:32px;height:32px;border-radius:50%;background:#1b1b1b;border:2px solid var(--acc);display:grid;place-items:center;color:var(--acc)}
+.rs.mn .nd{background:var(--acc);color:#fff}
+.rs .nd svg{width:16px;height:16px}
+.rs b{display:block;font-size:15.5px;line-height:1.3;padding-top:4px}
+.rs b em{font-style:normal;font-size:12px;font-weight:800;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:2px 7px;margin-left:6px;white-space:nowrap;color:#fff}
+.rs small{display:block;color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.4}
+@keyframes rtfill{to{transform:scaleY(1)}}
+@keyframes rtmove{to{top:calc(var(--end,120px) - 6px)}}
+@keyframes rsin{to{opacity:1;transform:none}}
+.buy{display:grid;gap:8px;margin-top:10px}
+.br{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.br span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.br b{font-size:14.5px;word-break:break-word}
+.cp{font-size:12px;font-weight:800;padding:7px 10px;border-radius:6px;background:#fff;color:#111;white-space:nowrap}
+.cp:hover{background:var(--acc);color:#fff}
+@media(max-width:560px){.br{grid-template-columns:1fr auto}.br span{grid-column:1/-1}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:18px}
+.how a{display:block;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;transition:.2s}
+.how a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.how a i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);font-weight:800;font-size:14px;margin-bottom:8px}
+.how a b{display:block;font-size:16px}
+.how a span{display:block;color:var(--mut);font-size:13.5px;margin-top:4px;line-height:1.4}
+.menu-hint{margin-top:14px;font-size:14px;color:var(--mut)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:14px 16px;margin-top:16px;font-size:14.5px;color:var(--mut);line-height:1.5}
+.about b{display:block;color:#fff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+@media(max-width:700px){.about{grid-template-columns:1fr}}
+.how.blk{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.how.blk a b{font-size:15px;color:var(--acc)}
+.reco{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:14px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rc.best{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.rc .rk{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.rc h4{font-size:18px}
+.rc p{color:var(--mut);font-size:14px;line-height:1.45}
+.rl2{display:grid;gap:8px}
+.rl2>div{background:var(--panel2);border-radius:6px;padding:9px 11px}
+.rl2 span{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.rl2 b{display:block;font-size:14.5px;margin-top:2px}
+.rl2 small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.rtot b{font-size:24px}
+.rtot span{color:var(--mut);font-size:13px}
+.rc .btn{margin-top:auto}
+#stk{position:fixed;z-index:65;display:none;overflow:hidden;background:#181818;border-bottom:2px solid var(--acc);box-shadow:0 6px 12px rgba(0,0,0,.55);pointer-events:none}
+#stk table{margin-top:0;table-layout:fixed;border-collapse:collapse}
+#stk th{background:#181818;color:#fff;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:10px 10px;text-align:left;border:0;white-space:normal}
+.sc-wrap table th:first-child,.sc-wrap table td:first-child{position:sticky;left:0;background:#171717;z-index:1}
+.mtag{position:sticky;top:var(--navh,56px);z-index:55;display:flex;align-items:center;gap:8px;background:rgba(17,17,17,.97);padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mtag .i{width:20px;height:20px}
+body.stkOn .mtag{visibility:hidden}
+#stk th.mxh,th.mxh{color:var(--acc);font-size:13px}
+#stk .ctxbar{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;white-space:nowrap;overflow:hidden}
+#stk .ctxbar b{color:#fff;font-size:15px}
+#stk .ctxbar span:last-child{color:var(--mut)}
+#stk .ctxbar .ic{color:var(--acc);display:inline-flex}
+#stk .ctxbar .i{width:20px;height:20px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ctab{align-items:center;padding:9px 14px;text-align:left}
+.ctab span.t{display:block;line-height:1.2}
+.ctab small{display:block;font-size:11.5px;font-weight:600;opacity:.75;margin-top:2px}
+.ctab.zero{opacity:.5}
+.cathead{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:14px 16px;margin:0 0 12px;animation:pop .4s both}
+.cathead .ic{width:44px;height:44px;flex:none;border-radius:8px;background:var(--panel2);display:grid;place-items:center;color:var(--acc)}
+.cathead b{font-size:18px;display:block}
+.cathead p{color:var(--mut);font-size:14.5px;margin-top:5px}
+.cathead p.cnt{color:#fff;font-weight:700}
+.cathead p.why{color:#ffe2a8}
+.daynote{margin-top:6px;font-size:14px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--mut)}
+.daynote.w{border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.07);color:#ffe2a8}
+.daynote.ok{color:var(--ok)}
+.ctip{position:fixed;z-index:60;max-width:290px;background:#000;border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .15s;font-weight:400;text-transform:none;letter-spacing:0;text-align:left}
+.ctip.w{border-color:var(--warn);color:#ffe2a8}
+.ctip.on{opacity:1}
+.kindrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.kind{font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--acc);color:#fff;padding:3px 8px;border-radius:4px}
+.opt .who{color:var(--mut);font-size:13px}
+.opt small strong{color:#fff}
+.opt .brief{font-size:13px;color:rgba(255,255,255,.78);margin-top:5px}
+.empty{padding:26px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:8px}
+/* picks */
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;text-align:left;transition:.2s}
+.pick:hover{border-color:var(--acc);transform:translateY(-3px)}
+.pick .k{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.pick b{display:block;font-size:26px;margin:6px 0 2px}
+.pick span{font-size:14px;color:var(--mut)}
+/* bars */
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--panel2);overflow:hidden}
+.bar i u{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar em{font-style:normal;font-weight:800;text-align:right}
+/* mode blocks */
+.mode{margin-top:26px}
+.mode h3{font-size:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.fact{background:var(--panel2);border-radius:8px;padding:12px}
+.fact span{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.fact b{font-size:17px}
+ul.pc{list-style:none}
+ul.pc li{padding:6px 0 6px 26px;position:relative;font-size:15px}
+ul.pc.pro li::before{content:"+";position:absolute;left:4px;color:var(--ok);font-weight:800}
+ul.pc.con li::before{content:"–";position:absolute;left:5px;color:var(--bad);font-weight:800}
+.matrix{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.matrix th,.matrix td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.matrix th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.mx{display:inline-block;margin:2px 4px 2px 0;padding:4px 8px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);font-size:13px;transition:.15s}
+.mx:hover{border-color:var(--acc);background:#2b2b2b}
+.mx.so{opacity:.5;text-decoration:line-through}
+.meter{display:flex;gap:4px;margin:6px 0}
+.meter i{width:26px;height:6px;border-radius:2px;background:var(--panel2)}
+.meter i.on{background:var(--ok)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--acc);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details .bd{padding:0 16px 16px;color:#e8e8e8;font-size:15.5px}
+details .bd p{margin-top:8px}
+details .bd ol,details .bd ul{padding-left:20px;margin-top:8px}
+details .bd li{margin:4px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:100;pointer-events:none}
+.sheet .ov{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .3s}
+.sheet .pn{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:#161616;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:22px 20px 60px}
+.sheet.open{pointer-events:auto}
+.sheet.open .ov{opacity:1}
+.sheet.open .pn{transform:none}
+.sheet .x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:20px;z-index:2}
+.sheet h3{font-size:26px;margin-top:6px}
+.sheet .big{font-size:40px;font-weight:800;color:var(--acc);line-height:1}
+.tl{border-left:2px solid var(--line);margin:12px 0 0 6px;padding-left:18px}
+.tl div{position:relative;padding:6px 0 12px;font-size:15px}
+.tl div::before{content:"";position:absolute;left:-25px;top:11px;width:10px;height:10px;border-radius:50%;background:#111;border:2px solid var(--acc)}
+.tl div.main::before{background:var(--acc)}
+/* calc */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:22px}
+.tot{background:var(--panel);border:1px solid var(--acc);border-radius:8px;padding:20px}
+.tot .big{font-size:clamp(38px,8vw,60px);font-weight:800;line-height:1}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.line:last-child{border:0}
+.bud{height:10px;background:var(--panel2);border-radius:5px;margin:12px 0 6px;overflow:hidden}
+.bud u{display:block;height:100%;background:var(--ok);width:0;transition:width .8s,background .4s}
+/* float */
+#fl{position:fixed;left:14px;bottom:14px;z-index:60;background:#fff;color:#111;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.5);transition:transform .3s,opacity .3s}
+#fl.h{transform:translateY(90px);opacity:0;pointer-events:none}
+#fl b{color:var(--acc)}
+#up{position:fixed;right:14px;bottom:14px;z-index:60;width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:20px;transition:.3s}
+#up.h{transform:translateY(90px);opacity:0}
+.verd{display:grid;gap:12px;margin-top:20px}
+.vrow{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.vrow h3{font-size:18px;margin:0}
+.vrow .sc{font-weight:800;color:var(--acc);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+table.dt{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:14px}
+table.dt th,table.dt td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.dt th{font-size:11.5px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.sc-wrap{overflow-x:auto}
+footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:780px){
+ section{padding:56px 0}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .picks,.grid2,.calc{grid-template-columns:1fr}
+ .vrow{grid-template-columns:1fr}
+ .bar{grid-template-columns:90px 1fr 58px}
+ .sheet .pn{top:7vh;width:100%;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(100%)}
+ .opt{grid-template-columns:38px 1fr auto;gap:10px;padding:12px}
+ .opt .ic{width:38px;height:38px}
+ .opt .pr b{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.rs{opacity:1;transform:none}.rt .fill{transform:none}.rt .dot{display:none}}
+@media print{#fl,#up,nav.top,#bar{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style>
+<div style="position:relative;z-index:200;background:#F13800;color:#fff;padding:16px 18px;font:700 17px/1.4 system-ui,sans-serif">Цей файл не працює в режимі перегляду (Файли, Quick Look, попередній перегляд у месенджері). У ньому немає ні цін, ні калькулятора, бо скрипти вимкнені. Відкрийте його за посиланням у Safari або Chrome: https://claude.ai/artifact/3nKQ3o4ZK3eivAn8qWZ3Mp</div></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".9"/><circle cx="15" cy="14" r=".9"/></symbol>
+<symbol id="i-night" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M7 21v-3M17 21v-3"/><circle cx="8" cy="15" r=".9"/><circle cx="16" cy="15" r=".9"/></symbol>
+<symbol id="i-air" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+<symbol id="i-ferry" viewBox="0 0 24 24"><path d="M3 17l2 4h14l2-4zM6 17V9l6-3 6 3v8M12 6V2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M19 14v6H4V5h6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</defs>
+</svg>
+<div id="bar"></div>
+
+<nav class="top"><div class="in" id="nav">
+ <a href="#top">Старт</a><a href="#dates">Дати</a><a href="#results">Усі варіанти</a><a href="#modes">Транспорт</a><a href="#calc">Калькулятор</a><a href="#verdict">Висновок</a><a href="#guide">Гід</a><a href="#safe">Безпека</a><a href="#faq">FAQ</a><a href="#src">Джерела</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="by"><span></span>by TsRK<span></span></div>
+ <h1 class="reveal">Карлстад <span class="hl">→</span> Гамбург<br>на Новий рік</h1>
+ <p class="sub reveal">Тут зібрані всі способи доїхати з Карлстада до Гамбурга: поїзд, нічний поїзд, автобус, літак і пором. Ціни справжні, їх взято з сайтів продажу квитків. Файл сам усе рахує, вам лишається обрати дати.</p>
+ <div class="route reveal" aria-hidden="true">
+  <svg viewBox="0 0 800 230">
+   <path class="air" d="M300 62 Q 470 6 585 198"/>
+   <path id="rp" class="rl" d="M70 78 C170 62 235 52 300 62 S 330 130 345 150 S 450 190 585 198"/>
+   <path class="rl f" d="M70 78 C170 62 235 52 300 62 S 330 130 345 150 S 450 190 585 198"/>
+   <g class="nd-g"><circle class="nd" cx="70" cy="78" r="7"/><text x="70" y="106" text-anchor="middle">Карлстад</text>
+   <circle class="nd" cx="300" cy="62" r="7"/><text x="300" y="42" text-anchor="middle">Стокгольм</text>
+   <circle class="nd" cx="345" cy="150" r="7"/><text x="318" y="170" text-anchor="end">Мальме</text>
+   <circle class="nd" cx="420" cy="180" r="7"/><text x="420" y="210" text-anchor="middle">Копенгаген</text>
+   <circle cx="585" cy="198" r="9" fill="#F13800"/><text x="585" y="224" text-anchor="middle">Гамбург</text></g>
+   <g fill="#F13800"><rect x="-9" y="-6" width="18" height="12" rx="3"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#rp"/></animateMotion></rect></g>
+   <g fill="#fff"><circle r="4"><animateMotion dur="6s" repeatCount="indefinite" path="M300 62 Q 470 6 585 198"/></circle></g>
+  </svg>
+ </div>
+ <div class="stats">
+  <div class="stat reveal"><b data-n="8">0</b><span>дат виїзду перевірено</span></div>
+  <div class="stat reveal"><b data-n="3">0</b><span>дати на повернення</span></div>
+  <div class="stat reveal"><b id="hs1">—</b><span>найдешевший прямий поїзд (на 1 людину)</span></div>
+  <div class="stat reveal"><b id="hs2">—</b><span>найдешевший літак (на 1 людину)</span></div>
+ </div>
+ <div class="cta-row reveal"><a class="btn" href="#dates">Обрати дати</a><a class="btn ghost" href="#verdict">Одразу до висновку</a></div>
+ <div class="warn reveal"><svg class="i"><use href="#i-warn"/></svg><div><b>Важливо про ціни.</b> Усі ціни взято з сайтів продажу квитків <b>12 грудня 2026</b> для 1 дорослого. На свята ціни змінюються майже щодня, тому на сайті вони можуть бути іншими. Позначка <span class="tag w">≈ орієнтир</span> означає, що це приблизна ціна, а не точна на цю дату. Квитки поки що не куплені: купуєте ви самі на офіційних сайтах, посилання є в кожній картці.</div></div>
+ <div class="note reveal"><svg class="i"><use href="#i-info"/></svg><div><b>Де їх забирають.</b> Усі маршрути закінчуються в Гамбургу (вокзал Hamburg Hbf або аеропорт HAM). Дорогу до Емдена не рахуємо, Ілля забирає з Гамбурга.</div></div>
+</div></header>
+
+<section id="how"><div class="wrap">
+ <div class="eyebrow">Почни тут</div>
+ <h2 class="reveal">Що це за файл і як ним користуватись</h2>
+ <p class="lead reveal">Це великий довідник про дорогу з Карлстада до Гамбурга. У ньому є всі способи доїхати, ціни, дати та те, що може піти не так.</p>
+ <div class="note reveal"><svg class="i"><use href="#i-info"/></svg><div><b>Файл усе рахує сам.</b> Ви обираєте дати та кількість людей, а файл автоматично показує всі варіанти, знаходить найдешевший і найкращий, і складає загальну суму. Нічого рахувати вручну не треба. Квитки поки що не куплені: їх ви купуєте самі на офіційних сайтах.</div></div>
+ <h3 class="reveal" style="margin-top:26px">Блоки файлу</h3>
+ <p class="lead reveal" style="margin-top:8px">Усі ці блоки є і в меню вгорі екрана (його можна гортати пальцем вбік). На них можна натискати, але поки що не треба. Спочатку просто прочитайте, що це за блоки, а потім перейдіть до кроків нижче.</p>
+ <div class="how blk reveal">
+  <a href="#dates"><b>Дати</b><span>Тут ви обираєте дні поїздки туди й назад і скільки людей їде. Файл покаже, що не так у кожен день.</span></a>
+  <a href="#results"><b>Усі варіанти</b><span>Список усіх способів доїхати на ваші дати. Є вкладки: Потяг, Нічний потяг, Автобус, Літак, Пором.</span></a>
+  <a href="#modes"><b>Транспорт</b><span>Про кожен вид транспорту окремо: скільки їхати, плюси й мінуси, як купити квиток.</span></a>
+  <a href="#calc"><b>Калькулятор</b><span>Рахує, скільки коштує вся поїздка туди й назад на всіх людей.</span></a>
+  <a href="#verdict"><b>Висновок</b><span>Файл сам підбирає найкращі дати й найкращий варіант і показує їх.</span></a>
+  <a href="#guide"><b>Гід</b><span>Про те, як узагалі добиратися літаком чи поїздом і як усе відбувається: квиток, аеропорт, вокзал, мова, що взяти з собою.</span></a>
+  <a href="#safe"><b>Безпека</b><span>Чи безпечно їхати кожним видом транспорту, поради для жінок, що робити, якщо поїзд запізнився чи рейс скасували.</span></a>
+  <a href="#faq"><b>FAQ</b><span>Відповіді на часті питання: де купувати квитки, чому ціни різні, чи їздять поїзди на свята.</span></a>
+  <a href="#src"><b>Джерела</b><span>Що перевірено на сайтах, а що ні, і посилання на всі офіційні сайти.</span></a>
+ </div>
+ <h3 class="reveal" style="margin-top:34px">З чого почати: п'ять кроків</h3>
+ <p class="lead reveal" style="margin-top:8px">Починайте саме з них. Йдіть по порядку: кожен крок відкриває потрібний блок.</p>
+ <div class="how reveal">
+  <a href="#dates"><i>1</i><b>Оберіть дати</b><span>Натисніть на число виїзду й повернення. Жовта крапка біля числа означає, що в цей день є проблема. Під датами написано яка.</span></a>
+  <a href="#results"><i>2</i><b>Дивіться варіанти</b><span>Натисніть вкладку: Потяг, Нічний потяг, Автобус, Літак або Пором. Нижче покажуться тільки варіанти цього виду.</span></a>
+  <a href="#results"><i>3</i><b>Відкрийте картку</b><span>Натисніть на варіант. Відкриється все: ціна, час, анімований маршрут, що вписати на сайті купівлі, плюси й мінуси.</span></a>
+  <a href="#calc"><i>4</i><b>Порахуйте гроші</b><span>Калькулятор сам складе вартість туди, назад і дороги з Карлстада для всіх людей.</span></a>
+  <a href="#verdict"><i>5</i><b>Прочитайте висновок</b><span>Файл сам знаходить найкращі дати й найкращий варіант. Натискайте на них, усе відкривається.</span></a>
+ </div>
+</div></section>
+
+<section id="dates"><div class="wrap">
+ <div class="eyebrow">Крок 1</div>
+ <h2 class="reveal">Оберіть дати та людей</h2>
+ <p class="lead reveal">Ряд із датами можна гортати пальцем вбік. Натисніть на дату, і файл сам перерахує все нижче: варіанти, ціни, калькулятор і висновок. Жовта крапка біля дати означає, що в цей день є проблема: немає прямого поїзда, квитки розпродані або ціна надто висока. Натисніть на таку дату, і під рядом дат з'явиться пояснення, що саме не так.</p>
+ <div class="about reveal"><div><b>Про що цей блок</b>Тут ви обираєте дату виїзду з Карлстада, дату повернення з Гамбурга та кількість людей. Усе, що ви оберете, автоматично підставляється в блоки нижче.</div><div><b>Як користуватись</b>Верхній ряд — дати «Туди», нижній — дати «Назад». Натисніть на дату, і під рядом з'явиться пояснення, що в цей день не так.</div></div>
+ <div class="ctl">
+  <div class="reveal"><div class="row-h"><b>Туди · виїзд з Карлстада</b><span class="small muted" id="outLbl"></span></div><div class="chips" id="chOut"></div><div class="daynote" id="outNote"></div></div>
+  <div class="reveal"><div class="row-h"><b>Назад · виліт з Гамбурга</b><span class="small muted" id="retLbl"></span></div><div class="chips" id="chRet"></div><div class="daynote" id="retNote"></div></div>
+  <div class="opts reveal">
+   <div><div class="row-h"><b>Скільки людей</b></div><div class="stepper"><button id="pm" aria-label="менше">−</button><output id="pv">2</output><button id="pp" aria-label="більше">+</button></div></div>
+   <label class="f">Скільки шведських крон (SEK) за 1 євро<input type="number" id="fx" min="8" max="14" step="0.1" value="11"></label>
+   <span class="small muted">Дати до 16 грудня не перевірялись.</span>
+  </div>
+ </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+ <div class="eyebrow">Крок 2</div>
+ <h2 class="reveal">Усі варіанти на ваші дати</h2>
+ <p class="lead reveal">Спочатку оберіть напрямок: «Туди» або «Назад». Потім оберіть вид транспорту. Нижче одразу покажуться тільки варіанти цього виду. Натисніть на варіант, і відкриється вся інформація: час, ціна, маршрут, плюси й мінуси, як купити.</p>
+ <div class="about reveal"><div><b>Про що цей блок</b>Усі способи доїхати на вибрані дати, розкладені за видами транспорту. Файл сам сортує їх від найдешевшого.</div><div><b>Як користуватись</b>Спочатку натисніть «Туди» або «Назад». Потім натисніть вкладку: Потяг, Нічний потяг, Автобус, Літак або Пором. Список змінюється одразу під вкладками. Натисніть на картку, щоб побачити всі подробиці.</div></div>
+ <div class="tabs reveal" id="dirTabs"><button class="tab on" data-d="out">Туди</button><button class="tab" data-d="ret">Назад</button></div>
+ <div class="tabs reveal" id="catTabs"></div>
+ <div id="catHead"></div>
+ <div class="list" id="list"></div>
+ <h3 style="margin-top:38px">Підсумок дня: що найкраще (файл рахує сам)</h3>
+ <p class="small muted" style="margin-top:6px">«Найкращий баланс» означає, що варіант недорогий, не дуже довгий і без зайвих пересадок. Файл вибирає його автоматично з усіх видів транспорту на цей день.</p>
+ <div class="picks reveal" id="picks"></div>
+ <h3 style="margin-top:26px">Скільки коштує найдешевший варіант кожного виду</h3>
+ <div class="bars reveal" id="bars"></div>
+</div></section>
+
+<section id="modes"><div class="wrap">
+ <div class="eyebrow">Крок 3</div>
+ <h2 class="reveal">Усе про кожен вид транспорту</h2>
+ <p class="lead reveal">Тут кожен вид транспорту розписаний окремо: що це, скільки їхати, скільки коштує, плюси й мінуси, як купити, чи безпечно.</p>
+ <div class="about reveal"><div><b>Про що цей блок</b>Довідник по кожному виду транспорту.</div><div><b>Як користуватись</b>Натисніть на назву, щоб відкрити. Внизу кожного блоку є таблиця всіх дат і цін: натисніть на рядок, і відкриється повна картка.</div></div>
+ <div id="modeBlocks"></div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+ <div class="eyebrow">Крок 4</div>
+ <h2 class="reveal">Калькулятор поїздки</h2>
+ <p class="lead reveal">Оберіть варіант «Туди» і «Назад» та кількість людей. Калькулятор сам порахує загальну суму разом із дорогою Карлстад ↔ Стокгольм.</p>
+ <div class="about reveal"><div><b>Про що цей блок</b>Скільки коштує вся поїздка туди й назад на всіх людей разом із дорогою Карлстад ↔ Стокгольм. Сума рахується автоматично.</div><div><b>Як користуватись</b>Оберіть «Туди» і «Назад» у двох списках. Кількість людей змінюється в блоці «Дати». Сума оновлюється сама. Кнопка «Скопіювати план» копіює текст, який можна вставити в чат.</div></div>
+ <div class="calc">
+  <div class="card reveal">
+   <div class="row-h"><b>Туди</b><span class="small muted" id="cOutL"></span></div><select id="cOut"></select>
+   <div class="row-h" style="margin-top:16px"><b>Назад</b><span class="small muted" id="cRetL"></span></div><select id="cRet"></select>
+   <label class="f" style="margin-top:16px"><input type="checkbox" id="incPre" checked> Додати дорогу Карлстад ↔ Стокгольм (поїзд)</label>
+   <label class="f" style="margin-top:8px">Скільки коштує дорога Карлстад ↔ Стокгольм в один бік, €<input type="number" id="preV" value="30" min="0" style="width:72px"></label>
+   <p class="small muted" style="margin-top:8px">Поїзди SJ та Vy з Карлстада до Стокгольма коштують від €24 до €32 за людину (ціни за 13 грудня). Їхати 2 год 44 хв – 3 год.</p>
+   <label class="f" style="margin-top:14px">Свої додаткові витрати, €<input type="number" id="extra" value="0" min="0"></label>
+  </div>
+  <div class="tot reveal">
+   <div class="small muted">Разом за всіх</div><div class="big" id="tAll">—</div>
+   <div class="small muted" id="tPer" style="margin-top:6px"></div>
+   <div class="bud"><u id="bud"></u></div><div class="small muted" id="budL"></div>
+   <div id="tLines" style="margin-top:12px"></div>
+   <button class="btn" id="copy" style="margin-top:14px">Скопіювати план</button>
+   <div class="small muted" id="copyOk" style="margin-top:6px"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+ <div class="eyebrow">Крок 5</div>
+ <h2 class="reveal">Висновок</h2>
+ <p class="lead reveal">Тут файл сам підбирає найкращі дати та варіанти. Рахувати вручну нічого не треба.</p>
+ <h3 style="margin-top:22px">Найкращі дати та варіанти (файл підібрав сам)</h3>
+ <p class="lead reveal" style="margin-top:6px">Це три готові плани. У кожному файл сам вибрав найдешевший варіант із тих, що є. Натисніть «Підставити в калькулятор», і цей план стане вибраним у всьому файлі. Суму файл рахує для вибраної кількості людей разом із дорогою Карлстад ↔ Стокгольм.</p>
+ <div id="vReco"></div>
+ <h3 style="margin-top:30px">Найкращі варіанти на ваші обрані дати</h3>
+ <div id="vDyn"></div>
+ <h3 style="margin-top:34px">Загальний підсумок за днями виїзду</h3>
+ <div class="sc-wrap"><table class="dt reveal" id="sumTbl"></table></div>
+ <h3 style="margin-top:34px">Підсумок по кожному транспорту</h3>
+ <div class="verd" id="vStatic"></div>
+</div></section>
+
+<section id="guide"><div class="wrap">
+ <div class="eyebrow">Для тих, хто вперше</div>
+ <h2 class="reveal">Гід: аеропорт, вокзал, мови</h2>
+ <p class="lead reveal">Ні німецької, ні шведської для цього шляху знати не треба. Усе подано англійською та піктограмами.</p>
+ <div class="about reveal"><div><b>Про що цей блок</b>Як взагалі добиратися: літаком, поїздом чи автобусом. Як це відбувається від дому до Гамбурга: квиток, аеропорт, вокзал, контроль, пересадка. Для тих, хто робить це вперше. Німецька не потрібна.</div><div><b>Як користуватись</b>Натискай на рядки, вони розгортаються. Перший рядок «Літак від початку до кінця» читай по порядку від квитка до виходу з аеропорту.</div></div>
+ <details open class="reveal"><summary>Літак від початку до кінця (перший політ)</summary><div class="bd"><ol>
+  <li><b>Квиток.</b> Купуй на сайті авіакомпанії (Eurowings чи SAS). У дешевому тарифі зазвичай тільки невелика сумка під сидіння, а валіза ззаду коштує окремо. Перед оплатою перевірте, що саме входить у тариф.</li>
+  <li><b>Онлайн-реєстрація.</b> За 24–48 годин авіакомпанія надсилає лист. Відкрийте посилання, введи імена як у паспорті й збережи посадковий талон у телефон (Apple Wallet чи Google Wallet) або роздрукуй.</li>
+  <li><b>До Arlanda.</b> З Карлстада їдьте поїздом до Стокгольма, далі швидкісним Arlanda Express (≈20 хв) або приміським поїздом. Ціну на поїзд до аеропорту дивіться на arlandaexpress.com, вона не перевірялась.</li>
+  <li><b>В аеропорту.</b> Приїдьте за 2 години до вильоту. Знайдіть своє табло відправлень, там номер рейсу, термінал і стійка реєстрації. Якщо є лише ручна кладь, одразу йдіть на контроль безпеки. Валізу здають на стійці «Bag drop».</li>
+  <li><b>Контроль безпеки.</b> Дістаньте ноутбук і рідини (не більше 100 мл у прозорому пакеті), зніміть пояс і куртку. Усе кладете в сірі лотки. Персонал показує жестами й говорить англійською.</li>
+  <li><b>Паспорт.</b> Швеція й Німеччина в Шенгені, окремого паспортного контролю між ними зазвичай немає, але документ із собою обов'язково: при посадці його можуть перевірити.</li>
+  <li><b>Гейт.</b> На посадковому талоні є «Gate» і «Boarding time». Підходьте до гейту за 40 хв до вильоту. Номер гейта може змінитися, дивіться на табло.</li>
+  <li><b>Посадка й політ.</b> Покажіть талон (QR) на гейті, знайдіть місце за номером (наприклад 14A). Політ 1 год 30 хв.</li>
+  <li><b>Гамбург, аеропорт HAM.</b> Вийшли з літака, ідіть за знаками «Ausgang / Exit». Багаж на стрічці «Gepäckausgabe / Baggage claim». Далі знаки <b>S1</b> до центру: електричка до Hamburg Hbf ≈25 хв, квиток із автомата в аеропорту (меню англійською). Або Ілля зустрічає прямо в аеропорту.</li>
+ </ol></div></details>
+ <details class="reveal"><summary>Чи треба знати німецьку?</summary><div class="bd"><p>Ні. На вокзалах і в аеропортах Німеччини всі великі таблички дублюються англійською. Автомати для квитків мають англійське меню. Допоможе безкоштовний застосунок <b>DB Navigator</b> і Google Maps.</p><p>Кілька слів на всяк випадок: <b>Gleis</b> = колія, <b>Ausgang</b> = вихід, <b>Hauptbahnhof (Hbf)</b> = головний вокзал, <b>Danke</b> = дякую, <b>Entschuldigung</b> = перепрошую.</p></div></details>
+ <details class="reveal"><summary>Hamburg Hbf: як не загубитися</summary><div class="bd"><p>Це дуже великий вокзал із багатьма коліями. Після прибуття відкрийте електронний квиток із номером колії. Домовтесь із Іллею про точне місце зустрічі: «колія №…» чи конкретний вихід. Скиньте йому геолокацію з телефона в Telegram.</p></div></details>
+ <details class="reveal"><summary>Поїзд і вокзал (Швеція → Данія → Німеччина)</summary><div class="bd"><ol>
+  <li>Квиток з QR-кодом тримайте на телефоні, екран на повну яскравість, зарядка не менше 50%.</li>
+  <li>Прийти за 20–30 хв, дізнатися колію на табло «Avgång» (Швеція) або «Abfahrt» (Німеччина).</li>
+  <li>Кордон Данія/Німеччина (станція Padborg): можливий паспортний контроль у поїзді. Паспорти доставайте заздалегідь.</li>
+  <li>У вагонах є розетки, туалет, вагон-ресторан. Воду й їжу можна брати з собою.</li>
+ </ol></div></details>
+ <details class="reveal"><summary>Що взяти з собою</summary><div class="bd"><ul><li>Паспорти й, за потреби, документ про дозвіл на проживання в Швеції.</li><li>Павербанк і кабелі, навушники.</li><li>Їжа та вода для дороги, якщо їдете автобусом чи поїздом без ресторану.</li><li>Теплий одяг: у Гамбурзі взимку вітряно й сиро.</li><li>Трохи готівки в євро (€30–50): картка в Німеччині працює майже всюди, але подекуди (пекарні, ринки) просять готівку.</li></ul></div></details>
+</div></section>
+
+<section id="safe"><div class="wrap">
+ <div class="eyebrow">Головне питання</div>
+ <h2 class="reveal">Чи безпечно?</h2>
+ <p class="lead reveal">Це наша оцінка, не офіційна. Вона спирається на описи перевізників і на огляд мандрівника Марка Сміта (сайт seat61).</p>
+ <div class="verd" id="safeBlock"></div>
+ <details class="reveal"><summary>Поради жінкам, що подорожують удвох</summary><div class="bd"><ul><li>У нічному поїзді RDC можна обрати <b>жіноче купе</b> (це видно на формі бронювання: «Single spot (Ladies' compartment)»). Двері купе замикаються зсередини, у вагоні чергує провідник.</li><li>Не їдьте нічним поїздом на звичайному сидінні: мандрівники радять кушетку чи спальне місце.</li><li>Скидайте Іллі та дому геолокацію, коли сіли й коли прибули.</li><li>Прибуття вночі чи на світанку (05:44 в Гамбург) краще вирішити заздалегідь: хтось зустрічає на пероні.</li><li>Цінні речі й документи тримайте при собі, не в багажі та не на полиці.</li></ul></div></details>
+ <details class="reveal"><summary>Що якщо поїзд запізнився чи рейс скасували</summary><div class="bd"><p>У Європі діють права пасажирів. Якщо квиток один на всю дорогу, перевізник зобов'язаний довезти вас або повернути гроші. Якщо ви купили <b>два окремі квитки</b> (наприклад, Стокгольм → Копенгаген, а далі Копенгаген → Гамбург), пересадку на запізнення ніхто не гарантує. Тому такі варіанти ризикованіші, закладайте запас часу 1,5–2 години.</p></div></details>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <div class="eyebrow">Часті питання</div>
+ <h2 class="reveal">FAQ</h2>
+ <div class="about reveal"><div><b>Про що цей блок</b>Відповіді на питання, які виникають найчастіше.</div><div><b>Як користуватись</b>Натисніть на питання, і відповідь розгорнеться.</div></div>
+ <details class="reveal"><summary>Де купувати квитки, щоб не обманули?</summary><div class="bd"><p>Тільки на офіційних сайтах, посилання є в кожній картці й у розділі «Джерела». Оплата карткою онлайн, квиток приходить на пошту з QR-кодом. Не платіть за «знижки» в Telegram чи на невідомих сайтах.</p></div></details>
+ <details class="reveal"><summary>Чому ціни на 21–23 грудня такі різні?</summary><div class="bd"><p>Це пік свят. У Snälltåget 21 грудня прямий поїзд коштує 1 799 SEK проти 699 SEK 16–17 грудня, а 22 і 23 грудня квитки розпродані. Літаки на ці дати лишилися дешевші: €112–131.</p></div></details>
+ <details class="reveal"><summary>Чи їздять поїзди на Різдво і Новий рік?</summary><div class="bd"><p>На живій формі Snälltåget 24 грудня відправлень немає. Нічний RDC теж не їздить 24, 25, 31 грудня та 1 січня (за даними розкладу). Повернення 2 січня поїздом Snälltåget неможливе. Тож назад зручніше літак чи поїзд 3-4 січня.</p></div></details>
+ <details class="reveal"><summary>Скільки коштує, якщо брати найдешевше?</summary><div class="bd"><p>Прямий поїзд 16-17 грудня ≈ €64 за людину в один бік. Літак від €102 (16 грудня), ≈ €112 (21 і 23 грудня). Нічний поїзд: сидячий €61–77, кушетка від €127. Автобус ≈ €82–100 (орієнтир).</p></div></details>
+ <details class="reveal"><summary>Що ще можна перевірити?</summary><div class="bd"><p>Не знімав точних цін на дату: FlixBus (є лише діапазон), пором Stena Line (діапазон із сайтів-агрегаторів), двоквитковий маршрут через Копенгаген. Ці місця в файлі позначені «≈ орієнтир» чи «ціну перевірте». Нічний поїзд RDC перевірено на 17, 19 і 22 грудня та 4 січня.</p></div></details>
+</div></section>
+
+<section id="src"><div class="wrap">
+ <div class="eyebrow">Звідки дані</div>
+ <h2 class="reveal">Джерела та що перевірено</h2>
+ <div class="grid2">
+  <div class="card reveal"><h3>Перевірено вживу 12.12.2026</h3><ul class="pc pro"><li>Snälltåget: ціни й наявність на 16–24 грудня та 2–4 січня.</li><li>Нічний поїзд RDC: ціни на 17, 19 і 22 грудня та назад 4 січня (сидяче, кушетка, спальне).</li><li>Літаки Arlanda → Hamburg і назад: Google Flights, усі дати.</li><li>Карлстад → Стокгольм: Omio (SJ, Vy), знято 13 грудня.</li></ul></div>
+  <div class="card reveal"><h3>Не перевірено чи орієнтир</h3><ul class="pc con"><li>FlixBus на кожну дату (орієнтир за Omio, 13 грудня).</li><li>Пором Stena Line Гетеборг → Кіль (лише діапазон ≈ €124–234 із агрегаторів).</li><li>Час нічного RDC назад 4 січня (21:55 → 09:54 за seat61).</li><li>Двоквитковий маршрут через Копенгаген (ціна за Omio 13 грудня).</li></ul></div>
+ </div>
+ <div class="links reveal" id="srcLinks"></div>
+</div></section>
+
+<footer><div class="wrap">Зроблено для поїздки на Новий рік 2027 · by TsRK · ціни знято 12.12.2026 · перевіряйте на офіційних сайтах перед покупкою</div></footer>
+
+<button id="fl" class="h" aria-label="Мій план"><svg class="i"><use href="#i-train"/></svg><span id="flT"></span></button>
+<button id="up" class="h" aria-label="Вгору">↑</button>
+
+<div class="sheet" id="sheet" aria-hidden="true"><div class="ov" id="ov"></div><div class="pn" id="pn" role="dialog" aria-modal="true"><button class="x" id="sx" aria-label="Закрити">×</button><div id="sc"></div></div></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return(r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ---------- STATE ---------- */
+var OUT_DATES=['2026-12-16','2026-12-17','2026-12-18','2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23'];
+var RET_DATES=['2027-01-02','2027-01-03','2027-01-04'];
+var S={out:'2026-12-16',ret:'2027-01-04',pax:2,fx:11,dir:'out',cat:'all',co:null,cr:null,pre:30,incPre:true,extra:0};
+try{var sv=JSON.parse(localStorage.getItem('khplan2')||'{}');
+ if(OUT_DATES.indexOf(sv.out)>-1)S.out=sv.out;
+ if(RET_DATES.indexOf(sv.ret)>-1)S.ret=sv.ret;
+ if(sv.pax>=1&&sv.pax<=8)S.pax=sv.pax;
+ if(sv.fx>=8&&sv.fx<=14)S.fx=sv.fx;}catch(e){}
+function save(){try{localStorage.setItem('khplan2',JSON.stringify({out:S.out,ret:S.ret,pax:S.pax,fx:S.fx}))}catch(e){}}
+
+/* ---------- DATA ---------- */
+var OPTS=[];
+function add(o){o.id='o'+OPTS.length;o.ch=o.ch||0;o.plus=o.plus||0;OPTS.push(o);return o}
+var TRAIN={cat:'train',mode:'sn',op:'Snälltåget · денний'};
+function sn(d,dep,arr,plus,dur,ch,price,extra){var o={dir:'out',date:d,cat:'train',mode:ch?'snc':'sn',op:ch?'Snälltåget · з пересадкою':'Snälltåget · денний прямий',dep:dep,arr:arr,plus:plus,dur:dur,ch:ch,price:price,cur:'SEK'};for(var k in extra)o[k]=extra[k];return add(o)}
+/* Snälltåget Стокгольм -> Гамбург, живі дані 12.12.2026 */
+sn('2026-12-16','10:45','21:55',0,670,0,699);
+sn('2026-12-17','10:45','21:55',0,670,0,699);
+sn('2026-12-18','09:05','21:32',0,747,1,2248);
+sn('2026-12-20','09:05','21:55',0,770,1,null,{soldOut:true});
+sn('2026-12-21','10:45','21:55',0,670,0,1799);
+sn('2026-12-22','10:45','21:55',0,670,0,null,{soldOut:true});
+sn('2026-12-23','10:45','21:55',0,670,0,null,{soldOut:true});
+/* вечірній/нічний Snälltåget */
+function sn2(d,dep,arr,plus,dur,ch,price,extra){var o={dir:'out',date:d,cat:'night',mode:'snn',op:ch?'Snälltåget · вечірній (1 пересадка)':'Snälltåget · вечірній прямий',dep:dep,arr:arr,plus:plus,dur:dur,ch:ch,price:price,cur:'SEK'};for(var k in extra)o[k]=extra[k];return add(o)}
+sn2('2026-12-16','16:25','05:05',1,760,0,999);
+sn2('2026-12-16','16:25','05:05',1,760,1,1398);
+sn2('2026-12-20','16:25','05:05',1,760,1,6248,{pricey:true});
+sn2('2026-12-21','16:25','05:05',1,760,1,6498,{pricey:true});
+sn2('2026-12-21','16:25','05:05',1,760,0,7999,{pricey:true});
+add({dir:'out',date:'2026-12-19',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'23:35',arr:'21:55',plus:1,dur:1340,ch:1,price:1448,cur:'SEK',bad:true,note:'22 години в дорозі: майже доба, не варіант.'});
+add({dir:'out',date:'2026-12-20',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'23:40',arr:'21:55',plus:1,dur:1335,ch:1,price:1398,cur:'SEK',bad:true,note:'22 години в дорозі, не варіант.'});
+add({dir:'out',date:'2026-12-21',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'23:40',arr:'21:55',plus:1,dur:1335,ch:1,price:1398,cur:'SEK',bad:true,note:'22 години в дорозі, не варіант.'});
+/* Snälltåget назад */
+add({dir:'ret',date:'2027-01-03',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'09:05',arr:'22:17',plus:0,dur:792,ch:1,price:1998,cur:'SEK'});
+add({dir:'ret',date:'2027-01-04',cat:'train',mode:'sn',op:'Snälltåget · денний прямий',dep:'09:48',arr:'21:17',plus:0,dur:689,ch:0,price:1499,cur:'SEK'});
+add({dir:'ret',date:'2027-01-04',cat:'night',mode:'snn',op:'Snälltåget · нічний (1 пересадка)',dep:'23:59',arr:'13:17',plus:1,dur:798,ch:1,price:1398,cur:'SEK'});
+add({dir:'ret',date:'2027-01-04',cat:'night',mode:'snn',op:'Snälltåget · нічний прямий',dep:'23:59',arr:'13:17',plus:1,dur:798,ch:0,price:5999,cur:'SEK',pricey:true});
+/* RDC EuroNight */
+function rdc(dir,d,dep,arr,dur,P,seatNote){
+ function mk(op,pr,okNote,noNote){var o={dir:dir,date:d,cat:'night',mode:'rdc',op:op,dep:dep,arr:arr,plus:1,dur:dur,ch:0,cur:'EUR'};
+  if(pr){o.price=pr[0];o.seatNote='Тариф «saver» (дешевший, квиток не повертається) €'+pr[0]+'. Тариф «standard» (можна повернути за 1 день до виїзду) €'+pr[1]+'.';o.note=okNote}
+  else{o.price=null;o.soldOut=true;o.note=noNote}
+  return add(o)}
+ mk('Нічний поїзд RDC · сидяче місце',P.seat,seatNote,'');
+ mk('Нічний поїзд RDC · кушетка (ліжко в купе на 6)',P.couch,'Лежаче місце в купе на 6 людей. Постіль, подушка й ковдра включені.','Кушеток на цю дату вже немає (знято на сайті 12 грудня).');
+ mk('Нічний поїзд RDC · спальне (купе на 2)',P.sleep,'Ціна за ОДНЕ місце в купе на двох. Ліжко з постіллю, умивальник у купе, сніданок включений.','Спальних купе на цю дату немає (знято на сайті 12 грудня).');
+}
+rdc('out','2026-12-17','16:34','05:44',790,{seat:[61.2,72],couch:null,sleep:[212.5,250]},'Сидяче місце в нічному поїзді: дешево, але спати незручно. Для сну краще кушетка чи спальне.');
+rdc('out','2026-12-19','15:00','05:51',891,{seat:[76.5,90],couch:[144.5,170],sleep:null},'Сидяче місце: дешево, але спати незручно. Поїзд їде з суботи 19-го на неділю 20-те, прибуття на Hamburg Hbf.');
+rdc('out','2026-12-22','16:34','06:06',812,{seat:[68,80],couch:[127.5,150],sleep:[170,200]},'Сидяче місце: дешево, але спати незручно. Увага: цього дня поїзд прибуває на станцію Hamburg Altona (06:06), а не на Hbf. Від Altona до Hbf одна зупинка електричкою S-Bahn.');
+rdc('ret','2027-01-04','21:55','09:54',719,{seat:[76.5,90],couch:null,sleep:[255,300]},'Сидяче місце: дешево, але спати незручно. Час 21:55 → 09:54 за розкладом seat61, на сайті продажу цей час не перевірявся.');
+/* Літаки: Google Flights 12.12.2026, лише прямі */
+function fl(dir,d,al,dep,arr,dur,price){var nm=al==='SAS'?'SAS (Scandinavian Airlines)':al==='SAS (Braathens)'?'SAS (рейс виконує Braathens)':al;add({dir:dir,date:d,cat:'air',mode:'air',air:al,op:'Літак '+nm,dep:dep,arr:arr,plus:0,dur:dur,ch:0,price:price,cur:'EUR'})}
+fl('out','2026-12-16','Eurowings','12:35','14:05',90,102);fl('out','2026-12-16','SAS','15:05','16:40',95,155);
+fl('out','2026-12-17','SAS','15:05','16:40',95,155);
+fl('out','2026-12-18','Eurowings','12:25','13:55',90,144);fl('out','2026-12-18','SAS','07:40','09:15',95,170);fl('out','2026-12-18','SAS','15:00','16:35',95,206);
+fl('out','2026-12-19','SAS (Braathens)','11:55','13:45',110,182);
+fl('out','2026-12-20','SAS','08:15','09:50',95,128);fl('out','2026-12-20','Eurowings','20:50','22:20',90,144);
+fl('out','2026-12-21','Eurowings','14:10','15:40',90,112);fl('out','2026-12-21','SAS','08:30','10:05',95,114);fl('out','2026-12-21','SAS','15:05','16:40',95,114);
+fl('out','2026-12-22','SAS','15:35','17:10',95,131);
+fl('out','2026-12-23','SAS','08:05','09:40',95,112);fl('out','2026-12-23','SAS','15:05','16:40',95,112);fl('out','2026-12-23','Eurowings','12:35','14:05',90,122);
+fl('ret','2027-01-02','Eurowings','18:55','20:25',90,125);
+fl('ret','2027-01-03','Eurowings','18:40','20:10',90,115);fl('ret','2027-01-03','SAS','10:30','12:00',90,149);
+fl('ret','2027-01-04','Eurowings','11:55','13:25',90,95);fl('ret','2027-01-04','SAS','17:20','18:50',90,148);
+/* Орієнтири на будь-яку дату */
+OUT_DATES.forEach(function(d){
+ add({dir:'out',date:d,cat:'bus',mode:'bus',op:'FlixBus · прямий',dep:'≈10:00–23:00',arr:'—',plus:0,dur:920,ch:0,price:100,cur:'EUR',approx:true,note:'Орієнтир, а не ціна на дату. FlixBus: від ≈ €82; Omio показує €90–270 залежно від рейсу; зазвичай 2–3 рейси на добу, їхати 15 год 20 хв і довше (до 18–22 год з пересадкою). На святкові дати дорожче. Точну ціну дивіться на flixbus.com.'});
+ add({dir:'out',date:d,cat:'train',mode:'combo',op:'Через Копенгаген (2 квитки)',dep:'—',arr:'—',plus:0,dur:690,ch:1,price:150,cur:'EUR',approx:true,note:'Стокгольм → Копенгаген від €70, Копенгаген → Гамбург €57–89. Разом ≈ €130–170.'});
+ add({dir:'out',date:d,cat:'train',mode:'got',op:'Через Гетеборг',dep:'14:25',arr:'22:56',plus:0,dur:511,ch:1,price:106,cur:'EUR',approx:true,pre:25,note:'Гетеборг → Гамбург 8 год 31 хв, €106 (Google, 21 грудня). Карлстад → Гетеборг додатково (≈3 год).'});
+ add({dir:'out',date:d,cat:'ferry',mode:'ferry',op:'Пором Гетеборг → Кіль + поїзд',dep:'≈17:45',arr:'≈09:15',plus:1,dur:930,ch:2,price:null,unchecked:true,cur:'EUR',pre:25,note:'Пором Гетеборг → Кіль відходить близько 17:45 (деякі джерела пишуть 18:45) і прибуває близько 09:15. За даними сайтів-агрегаторів пасажир без машини платить ≈ €124–234 за пором в один бік, каюта від ≈ €158. Точну ціну на дату не перевіряли: дивіться на stenaline.com. Далі ще поїзд Кіль → Гамбург.'});
+});
+RET_DATES.forEach(function(d){
+ add({dir:'ret',date:d,cat:'bus',mode:'bus',op:'FlixBus · прямий',dep:'≈10:00–23:00',arr:'—',plus:0,dur:935,ch:0,price:110,cur:'EUR',approx:true,note:'Орієнтир. Точні ціни та час дивіться на FlixBus.'});
+ add({dir:'ret',date:d,cat:'train',mode:'combo',op:'Через Копенгаген (2 квитки)',dep:'—',arr:'—',plus:0,dur:690,ch:1,price:150,cur:'EUR',approx:true,note:'Гамбург → Копенгаген + Копенгаген → Стокгольм. Разом ≈ €130–170.'});
+});
+
+/* ---------- MODES (енциклопедія) ---------- */
+var MODES={
+ sn:{cat:'train',icon:'train',title:'Прямий денний поїзд Snälltåget',safety:5,
+  intro:'Єдиний прямий денний поїзд Стокгольм → Гамбург. Без пересадок, їде через Мальме та Копенгаген. Запуск у травні 2026. У поїзді є вагон-ресторан Krogen: гарячі страви, кава, снеки.',
+  stops:'Стокгольм C · Södertälje · Norrköping · Linköping · Nässjö · Alvesta · Hässleholm · Eslöv · Lund · Мальме · Копенгаген Syd · Odense · Kolding · Padborg · Гамбург Hbf',
+  pros:['Без пересадок: сів у Стокгольмі, вийшов у Гамбурзі','Вагон-ресторан, розетки, спокійно й безпечно','Ціна 699 SEK (≈ €64) 16–17 грудня: найвигідніший варіант'],
+  cons:['Їздить лише 16–17 та 21 грудня (22–23 розпродано, 24 нема)','Виїзд о 10:45: з Карлстада краще приїхати в Стокгольм напередодні','Прибуття о 21:55: пізно ввечері'],
+  how:['Відкрийте boka.snalltaget.se і оберіть з Stockholm C до Hamburg Hbf.','Поставте «One way», дату та кількість дорослих.','Оберіть поїзд 10:45 і місця, оплати карткою.','Квиток приходить на пошту. Збережіть PDF і QR у телефон.'],
+  links:[['Купити Snälltåget','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Розклад і опис','https://www.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Огляд seat61','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-day-train.htm'],['Фото вагонів і ресторану','https://www.google.com/search?tbm=isch&q=Sn%C3%A4llt%C3%A5get+day+train+Krogen+restaurant+car']],
+  tips:['Візьміть їжу та воду з собою, але ресторан теж є.','У поїзді безкоштовного місця немає, місце резервується під час купівлі.']},
+ snc:{cat:'train',icon:'train',title:'Snälltåget з пересадкою',safety:4,
+  intro:'Дні, коли прямий поїзд не їздить (18–20 грудня, 3 січня), система пропонує маршрути з 1 пересадкою. Ціни різко вищі: 2 000+ SEK.',
+  stops:'Маршрут сайт не розписує: пересадка на сайті продажу видна на кроці вибору.',
+  pros:['Є хоч якийсь поїзд у ці дні'],
+  cons:['Дорожче за літак (≈ €200 і більше)','Пересадка, довша дорога'],
+  how:['Відкрийте boka.snalltaget.se, оберіть дату, на кроці вибору відкрий деталі пересадки.'],
+  links:[['Купити Snälltåget','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm']],
+  tips:['Порівняй із літаком: на ці дні він майже завжди швидший і дешевший.']},
+ snn:{cat:'night',icon:'night',title:'Snälltåget вечірній/нічний',safety:4,
+  intro:'Вечірній поїзд, відправлення 16:25 зі Стокгольма, приїзд у Гамбург о 05:05. Ціни стрибають: 16 грудня 999 SEK, а 20–21 грудня 6 000–8 000 SEK.',
+  stops:'Через Мальме та Копенгаген. Клас вагона (сидіння чи спальне) в результатах пошуку не вказаний.',
+  pros:['Ніч у поїзді замінює готель','Дешево 16 грудня (999 SEK ≈ €91)'],
+  cons:['Прибуття о 05:05: рано й темно','Ціни на святкові дати захмарні'],
+  how:['Відкрийте boka.snalltaget.se, оберіть вечірній поїзд, подивіться клас місця на кроці вибору.'],
+  links:[['Купити Snälltåget','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Нічний поїзд Snälltåget','https://www.snalltaget.se/en/berlin']],
+  tips:['Не їдьте нічним поїздом на сидінні без потреби: спальне чи кушетка зручніші.']},
+ rdc:{cat:'night',icon:'night',title:'Нічний RDC EuroNight (Стокгольм ↔ Гамбург)',safety:4,
+  intro:'Це справжній нічний поїзд зі спальними вагонами. Їде зі Стокгольма лише у вівторок, четвер і суботу, а з Гамбурга лише в понеділок, середу й п’ятницю. Три типи місць: 1) сидяче місце (найдешевше, але спати незручно); 2) кушетка: ліжко в купе на 6 людей, постіль включена; 3) спальне купе на 2 людей зі сніданком і умивальником. Є жіночі купе. 24, 25, 31 грудня та 1 січня поїзда немає. Квитки продає RDC Deutschland на nachtexpress.de.',
+  stops:'Стокгольм C → Мальме/Лунд → Копенгаген → Padborg → Hamburg (прибуття вранці). Залежно від дня, поїзд приходить на Hamburg Hbf або Hamburg Altona.',
+  pros:['Спиш у дорозі й не платиш за готель','Ціни (знято 12 грудня): сидяче €61–77, кушетка €127–145, спальне €170–213 за людину','Купе замикається зсередини, у вагоні чергує провідник','Прибуття вранці: ніч перетворюється на дорогу'],
+  cons:['Прибуття о 05:44–06:06 (рано і ще темно)','Їздить лише в окремі дні тижня','Кушетки й спальне розпродаються: 17 грудня кушеток нема, 19 грудня спальних нема','22 грудня поїзд прибуває на Altona, а не на головний вокзал Hbf'],
+  how:['Відкрийте nachtexpress.de/en/booking.','Оберіть «From» Stockholm C, «To» Hamburg, дату та кількість людей.','Виберіть категорію: Seat, Couchette, Sleeper. Оберіть «Saver» (дешевше, без повернення) чи «Standard» (гнучкий).','Для жіночого купе вибери «Ladies compartment».','Оплатіть карткою, квиток прийде на пошту.'],
+  links:[['Купити RDC EuroNight','https://www.nachtexpress.de/en/booking'],['Розклад і маршрут','https://www.nachtexpress.de/en/timetable'],['Огляд seat61 (фото, поради)','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-sleeper-train.htm'],['Фото вагонів','https://www.google.com/search?tbm=isch&q=RDC+EuroNight+Stockholm+Hamburg+sleeper+couchette']],
+  tips:['Бронювання відкривається блоками: якщо нема потрібної дати, перевірте пізніше.','Дозволено 1 велика сумка до 20 кг і маленька.','Сніданок у спальному вагоні входить у ціну.']},
+ bus:{cat:'bus',icon:'bus',title:'Автобус FlixBus',safety:4,
+  intro:'Прямий нічно-денний автобус Стокгольм → Гамбург близько 15 год 20 хв. Багаж: одна валіза та одна ручна кладь безкоштовно (за FlixBus). Зупинки у Стокгольмі: St Eriksplan, Liljeholmen, Järva Krog; у Гамбурзі автовокзал ZOB біля Hbf.',
+  stops:'Стокгольм → Гамбург (пряма, зі зміною вузлових зупинок).',
+  pros:['Недорого (від ≈ €82, на свята дорожче)','Без пересадок','Можна їхати вночі й виспатися в кріслі, якщо вдасться'],
+  cons:['15+ годин у кріслі, втомлює','У свята можливі затори, затримки','Туалет у салоні обмежений, менше свободи'],
+  how:['Відкрийте FlixBus, постав Stockholm → Hamburg, дату.','Оберіть зручний час, місця за доплату.','Оплата карткою, квиток у застосунку FlixBus.'],
+  links:[['FlixBus Стокгольм → Гамбург','https://global.flixbus.com/bus-routes/bus-stockholm-hamburg'],['Порівняти автобуси на Omio','https://www.omio.com/buses/stockholm/hamburg']],
+  tips:['Візьміть плед, воду, павербанк, беруші.','Перевірте, чи вказано точну зупинку: у Стокгольмі їх кілька.']},
+ air:{cat:'air',icon:'air',title:'Літак Стокгольм (Arlanda) → Гамбург',safety:5,
+  intro:'Прямі рейси Eurowings та SAS, 1 год 30–35 хв. Здебільшого 1–3 рейси на день. До аеропорту Arlanda з Карлстада їхати поїздом через Стокгольм, ще ≈ 20–40 хв від центру. З Hamburg Airport до Hbf електричка S1 ≈ 25 хв.',
+  stops:'ARN → HAM (прямі). З пересадками, як KLM чи Lufthansa, дешевше, але довше: ми їх не рекомендуємо.',
+  pros:['Найшвидше: 1,5 год у повітрі','Літак 21 і 23 грудня найдешевший спосіб','Ціни на всі дати відомі','Безпечно та передбачувано'],
+  cons:['До аеропорту й з нього додаткові витрати','Дешевий тариф без валізи','Прибуття в аеропорт заздалегідь, контроль'],
+  how:['Відкрийте сайт Eurowings чи SAS, або Google Flights.','Оберіть Stockholm ARN → Hamburg HAM, дату, 2 пасажири.','Перевірте, чи входить багаж у тариф.','Введіть імена як у паспорті, оплати карткою.','За 24–48 год зроби онлайн-реєстрацію.'],
+  links:[['Google Flights на цю дату','__GF__'],['Eurowings','https://www.eurowings.com/en.html'],['SAS','https://www.flysas.com/en/'],['Arlanda Express','https://www.arlandaexpress.com/'],['Hamburg Airport','https://www.hamburg-airport.de/en']],
+  tips:['Приїжджайте в Arlanda за 2 години.','Рідини до 100 мл у прозорому пакеті.','Біля виходу в Гамбурзі шукайте знак S1.']},
+ combo:{cat:'train',icon:'train',title:'Через Копенгаген двома квитками',safety:4,
+  intro:'Стокгольм → Копенгаген (SJ X2000 + Öresundståg, 5 год 37 хв, від €70) і далі Копенгаген → Гамбург (DB/DSB прямий, 4 год 36–44 хв, €57–89). Разом ≈ €130–170.',
+  stops:'Стокгольм → Мальме → Копенгаген → Padborg → Гамбург.',
+  pros:['Багато відправлень на добу','Гнучко: можна поїхати у будь-який час'],
+  cons:['Два окремі квитки: пересадку ніхто не гарантує','Довше й дорожче за прямий поїзд'],
+  how:['Купіть Стокгольм → Копенгаген на sj.se чи Omio.','Купіть Копенгаген → Гамбург на bahn.de чи dsb.dk.','Залиште між поїздами 1,5–2 години.'],
+  links:[['SJ','https://www.sj.se/en'],['Deutsche Bahn','https://www.bahn.de/en'],['Omio Стокгольм → Копенгаген','https://www.omio.com/trains/stockholm/copenhagen'],['Omio Копенгаген → Гамбург','https://www.omio.com/trains/copenhagen/hamburg']],
+  tips:['Залиште буфер на пересадку.']},
+ got:{cat:'train',icon:'train',title:'Через Гетеборг (без Стокгольма)',safety:4,
+  intro:'Карлстад → Гетеборг (≈3 год) і далі поїздом Гетеборг → Гамбург 8 год 31 хв за €106 (Google, 21 грудня, відправлення 14:25, прибуття 22:56, 1 пересадка).',
+  stops:'Гетеборг → Мальме/Копенгаген → Гамбург.',
+  pros:['Не треба їхати до Стокгольма','Один квиток на довгу частину'],
+  cons:['Карлстад → Гетеборг додатково, ціну не перевіряли','Разом ≈ 12 годин'],
+  how:['Подивіться Гетеборг → Гамбург на bahn.de чи Omio.','Дорогу Карлстад → Гетеборг шукай на sj.se чи vasttrafik.se.'],
+  links:[['Deutsche Bahn','https://www.bahn.de/en'],['SJ','https://www.sj.se/en'],['Västtrafik','https://www.vasttrafik.se/']],
+  tips:['Є сенс, якщо в Стокгольмі нема зручних відправлень.']},
+ ferry:{cat:'ferry',icon:'ferry',title:'Пором Гетеборг → Кіль (Stena Line)',safety:4,
+  intro:'Нічний пором ≈ 14,5 год, відправлення ввечері (за різними джерелами 17:45–18:45), прибуття в Кіль зранку. Далі поїзд Кіль → Гамбург (≈1 год 20 хв за типовим розкладом, не перевіряв). Термінал Schwedenkai у Кілі за кілька хвилин пішки від вокзалу.',
+  stops:'Карлстад → Гетеборг (поїзд) → пором → Кіль → Гамбург (поїзд).',
+  pros:['Це круїзна подорож: каюта, їдальня','Прибуття вранці без нічного поїзда'],
+  cons:['Усього ≈ 24 години від дверей до дверей','Каюта дорога, ціну не знімав','Зимове Балтійське море, може хитати'],
+  how:['Відкрийте stenaline.com, оберіть Gothenburg → Kiel, дату, каюту.','Купіть поїзд Кіль → Гамбург на bahn.de.'],
+  links:[['Stena Line','https://www.stenaline.com/'],['Пороми Гетеборг–Кіль на Omio','https://omio.com/ferries/gothenburg/kiel-k9rwi']],
+  tips:['Маршрут для тих, хто любить пороми. Для свят швидше літак чи поїзд.']}
+};
+var CATNAME={all:'Усі види',train:'Потяг (удень)',night:'Нічний потяг',bus:'Автобус',air:'Літак',ferry:'Пором'};
+var CATICON={train:'train',night:'night',bus:'bus',air:'air',ferry:'ferry',all:'all'};
+
+/* ---------- HELPERS ---------- */
+var WD=['нд','пн','вт','ср','чт','пт','сб'],MON=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+function pd(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function dlab(s){var d=pd(s);return d.getDate()+' '+MON[d.getMonth()]}
+function wd(s){return WD[pd(s).getDay()]}
+function eur(o){return o.price==null?null:(o.cur==='SEK'?o.price/S.fx:o.price)}
+function money(x,a){return(a?'≈ ':'')+'€'+Math.round(x)}
+function hm(m){var h=Math.floor(m/60),r=m%60;return h+' год'+(r?' '+r+' хв':'')}
+function valid(o){return !o.soldOut&&!o.bad&&o.price!=null}
+function list(dir,date){return OPTS.filter(function(o){return o.dir===dir&&o.date===date})}
+function score(o){var e=eur(o);if(e==null)return Infinity;var f=(o.cat==='night'||o.cat==='ferry')?0.5:1;return e+(o.dur/60)*10*f+o.ch*20+(o.approx?15:0)}
+function byPrice(a,b){var x=eur(a),y=eur(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return x-y}
+function cur(dir){return dir==='out'?S.out:S.ret}
+function gf(o){var a=o.dir==='out'?['ARN','HAM']:['HAM','ARN'];return'https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from '+a[0]+' to '+a[1]+' on '+o.date+' one way')+'&curr=EUR'}
+function ic(n){return'<svg class="i"><use href="#i-'+n+'"/></svg>'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function tstr(o){if(o.arr==='—')return o.dep==='—'?'час за розкладом':'відправлення '+o.dep;return o.dep+' → '+o.arr+(o.plus?' (+1 день)':'')}
+
+/* ---------- RENDER: CHIPS ---------- */
+function minPrice(dir,d){var m=null;list(dir,d).forEach(function(o){if(!valid(o)||o.approx)return;var e=eur(o);if(m==null||e<m)m=e});return m}
+/* Що не так у конкретний день (з живих даних 12.12.2026) */
+var DAYNOTE={
+ '2026-12-18':'Прямого поїзда немає. Snälltåget цього дня їде тільки з пересадкою за 2 248 SEK (≈ €204). Літак дешевший і швидший. Нічного поїзда RDC цього дня немає.',
+ '2026-12-19':'Прямого денного поїзда немає. Єдиний поїзд Snälltåget відправляється о 23:35 з пересадкою і їде 22 години. Реальні варіанти: літак або нічний поїзд RDC о 15:00 (кушетка €144, спальне розпродане).',
+ '2026-12-20':'Поїзд Snälltåget з пересадкою розпроданий, вечірній коштує 6 248 SEK (≈ €568). Нічного поїзда RDC цього дня немає. Реально тільки літак або автобус.',
+ '2026-12-21':'Прямий поїзд є, але коштує 1 799 SEK (≈ €164): дорожче за літак (€112–114). Нічного поїзда RDC цього дня немає.',
+ '2026-12-22':'Прямий поїзд Snälltåget розпроданий. Залишаються літак, нічний поїзд RDC (16:34, прибуває на Hamburg Altona) і автобус.',
+ '2026-12-23':'Прямий поїзд Snälltåget розпроданий, нічного поїзда RDC цього дня немає. Залишаються літак і автобус.',
+ '2027-01-02':'Snälltåget цього дня з Гамбурга не їздить, нічний RDC теж (він їздить з Гамбурга лише пн, ср, пт). Залишаються літак (Eurowings €125) і автобус.',
+ '2027-01-03':'Прямого поїзда немає: лише з пересадкою за 1 998 SEK (≈ €182). Нічного поїзда RDC немає (неділя). Найкращий варіант: літак.'
+};
+function renderChips(){
+ [['out','chOut',OUT_DATES,'outNote'],['ret','chRet',RET_DATES,'retNote']].forEach(function(c){
+  var h='';c[2].forEach(function(d){var m=minPrice(c[0],d);var nt=DAYNOTE[d];
+   var tip=nt||'У цей день усе нормально: є прямі варіанти за зрозумілою ціною.';
+   h+='<button class="chip'+(S[c[0]]===d?' sel':'')+(nt?' sch':'')+'" data-dir="'+c[0]+'" data-d="'+d+'" data-tip="'+esc(tip).replace(/"/g,'&quot;')+'" data-w="'+(nt?1:0)+'"><div class="w">'+wd(d)+'</div><div class="d">'+pd(d).getDate()+'</div><div class="w">'+MON[pd(d).getMonth()]+'</div><div class="p">'+(m!=null?'від '+money(m):'')+'</div></button>'});
+  $('#'+c[1]).innerHTML=h;
+  var n=DAYNOTE[S[c[0]]],el=$('#'+c[3]);
+  el.className='daynote '+(n?'w':'ok');
+  el.innerHTML=n?'<b>Що не так у цей день ('+wd(S[c[0]])+', '+dlab(S[c[0]])+'):</b> '+esc(n):'<b>'+wd(S[c[0]])+', '+dlab(S[c[0]])+':</b> проблем немає, є нормальні варіанти.'});
+ $('#outLbl').textContent=wd(S.out)+', '+dlab(S.out);$('#retLbl').textContent=wd(S.ret)+', '+dlab(S.ret);
+}
+
+/* ---------- RENDER: LIST ---------- */
+function tagsFor(o,flags){var t='';
+ if(flags.cheap===o.id)t+='<span class="tag g">найдешевше</span>';
+ if(flags.fast===o.id)t+='<span class="tag o">найшвидше</span>';
+ if(flags.best===o.id)t+='<span class="tag o">найкращий баланс</span>';
+ if(o.soldOut)t+='<span class="tag r">розпродано</span>';
+ if(o.bad)t+='<span class="tag r">надто довго</span>';
+ if(o.pricey)t+='<span class="tag w">дуже дорого</span>';
+ if(o.approx)t+='<span class="tag w">≈ орієнтир</span>';
+ if(o.unchecked)t+='<span class="tag w">ціну перевірте на сайті</span>';
+ t+='<span class="tag">'+(o.ch?o.ch+' пересадк'+(o.ch>1?'и':'а'):'без пересадок')+'</span>';
+ return t}
+function flagsFor(L){var v=L.filter(valid).filter(function(o){return !o.pricey&&!o.approx});var f={};
+ if(!v.length)return f;
+ f.cheap=v.slice().sort(byPrice)[0].id;
+ f.fast=v.slice().sort(function(a,b){return a.dur-b.dur})[0].id;
+ f.best=v.slice().sort(function(a,b){return score(a)-score(b)})[0].id;return f}
+var KIND={train:'Потяг (удень)',night:'Нічний потяг',bus:'Автобус',air:'Літак',ferry:'Пором'};
+var BRIEF={sn:'Прямий поїзд без пересадок. Місце резервується при купівлі, є вагон-ресторан.',snc:'Поїзд із пересадкою: довше й дорожче за прямий.',snn:'Вечірній поїзд: їдеш усю ніч, прибуття на світанку.',rdc:'Нічний поїзд: можна їхати сидячи, лежати на кушетці в купе на 6 або спати в купе на 2. Прибуття вранці, готель не потрібен.',bus:'Автобус без пересадок. Одна валіза й ручна кладь безкоштовно. Їхати ≈ 15 годин.',air:'Прямий рейс без пересадок, у повітрі 1 год 30 хв. У дешевому тарифі зазвичай тільки ручна кладь: валізу доплачують окремо.',combo:'Два окремі квитки: Стокгольм → Копенгаген і Копенгаген → Гамбург. Пересадка в Копенгагені.',got:'Їдеш через Гетеборг: спершу поїзд до Гетеборга, далі поїзд до Гамбурга з пересадкою.',ferry:'Нічний пором Гетеборг → Кіль, потім поїзд до Гамбурга. Найдовший і найекзотичніший варіант.'};
+function WHO(o){var m=o.mode;
+ if(o.cat==='air')return o.air==='Eurowings'?'Eurowings: німецька бюджетна авіакомпанія (група Lufthansa)':'SAS = Scandinavian Airlines: головна авіакомпанія Скандинавії'+(o.air==='SAS (Braathens)'?'. Цей рейс виконує партнер Braathens':'');
+ return({sn:'Snälltåget: приватний шведський перевізник, їздить Стокгольм – Гамбург',snc:'Snälltåget: приватний шведський перевізник',snn:'Snälltåget: приватний шведський перевізник',rdc:'RDC EuroNight (в календарі SJ EuroNight): нічний поїзд, квитки продає RDC Deutschland',bus:'FlixBus: найбільша мережа міжміських автобусів Європи',combo:'SJ (Швеція) + DB / DSB (Німеччина, Данія): два квитки у двох компаній',got:'Поїзди Швеції (SJ) і Німеччини (DB)',ferry:'Stena Line: поромна компанія, лінія Гетеборг – Кіль'})[m]||''}
+function pl(o,which){var s=(which==='from')===(o.dir==='out'),air=o.cat==='air',rail=(o.cat==='train'||o.cat==='night');
+ if(which==='from'&&o.mode==='got')return'Гетеборг';if(which==='from'&&o.mode==='ferry')return'Гетеборг (порт)';
+ if(s)return air?'Стокгольм Arlanda (ARN)':rail?'Стокгольм C':'Стокгольм';
+ return air?'Гамбург (HAM)':rail?(o.date==='2026-12-22'&&o.mode==='rdc'?'Hamburg Altona':'Hamburg Hbf'):'Гамбург'}
+function routeLine(o){if(o.arr==='—')return pl(o,'from')+' → '+pl(o,'to')+' · відправлення '+o.dep+' · в дорозі ≈ '+hm(o.dur);
+ return pl(o,'from')+' <strong>'+o.dep+'</strong> → '+pl(o,'to')+' <strong>'+o.arr+'</strong>'+(o.plus?' (наступного дня)':'')+' · в дорозі '+hm(o.dur)}
+function cardHTML(o,flags,i){
+ var e=eur(o),m=MODES[o.mode];
+ var price=e!=null?'<b>'+money(e,o.approx)+'</b><small>'+(o.cur==='SEK'?Math.round(o.price).toLocaleString('uk')+' SEK':'за 1 особу')+'</small>':'<b>—</b><small>'+(o.soldOut?'розпродано':'ціни нема')+'</small>';
+ return'<button class="opt'+(o.soldOut||o.bad?' dis':'')+'" data-id="'+o.id+'" style="animation-delay:'+(i*45)+'ms"><span class="ic">'+ic(m.icon)+'</span><span><span class="kindrow"><em class="kind">'+KIND[o.cat]+'</em></span><b>'+esc(o.op)+'</b><small class="who">'+esc(WHO(o))+'</small><small>'+routeLine(o)+'</small><small class="brief">'+esc(o.mode==='rdc'?(o.op.indexOf('сидяче')>-1?'Звичайне крісло у вагоні: найдешевше, але спати сидячи незручно.':o.op.indexOf('кушетка')>-1?'Лежаче місце у купе на 6 людей (можуть бути незнайомі люди, є жіночі купе). Постіль включена. Прибуття вранці.':'Закрите купе на 2 місця з ліжками, умивальником і сніданком. Найкомфортніше з нічних варіантів.'):(BRIEF[o.mode]||''))+'</small><span class="tags">'+tagsFor(o,flags)+'</span></span><span class="pr">'+price+'</span></button>'}
+var CATDESC={
+ all:['Усі види транспорту разом','Тут і поїзди, і нічні поїзди, і автобус, і літак, і пором. Зверху найдешевші. Щоб бачити тільки один вид, натисніть його вкладку вище.'],
+ train:['Потяг (удень)','Їдеш удень, сидиш у вагоні, дивишся у вікно. Головний варіант: прямий поїзд Snälltåget [S] → [H] без пересадок. Є ще варіанти з пересадками, через Копенгаген і через Гетеборг.'],
+ night:['Нічний потяг','Виїзд увечері, прибуття вранці: ніч ви спите в поїзді й не платите за готель. Є сидяче місце, кушетка (ліжко в купе на 6) і спальне купе на 2 зі сніданком.'],
+ bus:['Автобус','Прямий автобус FlixBus [S] → [H], близько 15 годин. Найпростіший варіант, але найдовший і найменш зручний.'],
+ air:['Літак','Прямі рейси [SA] → [HA], 1 год 30 хв у повітрі. Літають дві авіакомпанії: SAS (Scandinavian Airlines) і Eurowings. До аеропорту та з нього треба ще добиратися.'],
+ ferry:['Пором','Нічний пором Гетеборг → Кіль (Stena Line) і далі поїзд до Гамбурга. Екзотика: ≈ 24 години в дорозі.']};
+var CATEMPTY={train:'Поїздів на цю дату не знайдено.',night:'Нічного поїзда на цю дату немає. RDC їздить зі Стокгольма лише у вівторок, четвер і суботу, а з Гамбурга лише в понеділок, середу й п’ятницю.',bus:'Автобусів на цю дату не знайдено.',air:'Прямих рейсів на цю дату не знайдено.',ferry:'Пором розписано лише в бік Стокгольм → Гамбург.'};
+function fixDir(s,dir){var o=dir==='out';return s.replace('[SA]',o?'Стокгольм Arlanda (ARN)':'Гамбург (HAM)').replace('[HA]',o?'Гамбург (HAM)':'Стокгольм Arlanda (ARN)').replace('[S]',o?'Стокгольм':'Гамбург').replace('[H]',o?'Гамбург':'Стокгольм')}
+function rank(o){return !valid(o)?3:o.approx?1:0}
+function renderList(){
+ var dir=S.dir,d=cur(dir),L=list(dir,d);var flags=flagsFor(L);
+ var F=L.filter(function(o){return S.cat==='all'||o.cat===S.cat}).sort(function(a,b){var x=rank(a),y=rank(b);if(x!==y)return x-y;return byPrice(a,b)});
+ var cats=['all','train','night','bus','air','ferry'];
+ $('#catTabs').innerHTML=cats.map(function(c){var Lc=c==='all'?L:L.filter(function(o){return o.cat===c});var real=Lc.filter(function(o){return valid(o)&&!o.approx}).sort(byPrice)[0];
+  var sub=Lc.length?(Lc.length+' '+(Lc.length===1?'варіант':'варіантів')+(real?' · від '+money(eur(real)):'')):'немає';
+  return'<button class="tab ctab'+(S.cat===c?' on':'')+(Lc.length?'':' zero')+'" data-c="'+c+'">'+ic(CATICON[c])+'<span class="t">'+CATNAME[c]+'<small>'+sub+'</small></span></button>'}).join('');
+ var cd=CATDESC[S.cat],cnt=F.length;
+ var head='<div class="cathead"><span class="ic">'+ic(CATICON[S.cat])+'</span><div><b>'+cd[0]+': '+(dir==='out'?'Туди':'Назад')+', '+wd(d)+' '+dlab(d)+'</b><p>'+fixDir(cd[1],dir)+'</p>';
+ head+=cnt?'<p class="cnt">Показано варіантів: '+cnt+'. Натисніть на картку, щоб побачити всі подробиці.</p>':'<p class="why">'+(CATEMPTY[S.cat]||'')+'</p>';
+ if(DAYNOTE[d]&&S.cat!=='all')head+='<p class="why">Про цей день: '+esc(DAYNOTE[d])+'</p>';
+ head+='</div></div>';
+ $('#catHead').innerHTML=head;
+ $('#list').innerHTML=F.length?F.map(function(o,i){return cardHTML(o,flags,i)}).join(''):'<div class="empty">Для цього виду транспорту на '+dlab(d)+' варіантів немає. Подивіться інші вкладки вище.</div>';
+ $$('#dirTabs .tab').forEach(function(b){b.classList.toggle('on',b.dataset.d===S.dir);b.textContent=(b.dataset.d==='out'?'Туди · ':'Назад · ')+dlab(b.dataset.d==='out'?S.out:S.ret)});
+ renderPicks(L,flags);renderBars(L);
+}
+function renderPicks(L,f){
+ var m={cheap:'Найдешевше',fast:'Найшвидше',best:'Найкращий баланс'};var h='';
+ ['cheap','fast','best'].forEach(function(k){var o=OPTS.filter(function(x){return x.id===f[k]})[0];
+  if(!o){h+='<div class="pick"><div class="k">'+m[k]+'</div><span>Нема що порівнювати на цю дату.</span></div>';return}
+  h+='<button class="pick" data-id="'+o.id+'"><div class="k">'+m[k]+'</div><b>'+money(eur(o))+'</b><span>'+esc(o.op)+' · '+(o.arr==='—'?'':o.dep+' → '+o.arr+' · ')+hm(o.dur)+'</span></button>'});
+ $('#picks').innerHTML=h}
+function renderBars(L){
+ var max=300,h='';['train','night','bus','air','ferry'].forEach(function(c){
+  var v=L.filter(function(o){return o.cat===c&&valid(o)}).sort(byPrice)[0];
+  h+='<div class="bar"><span>'+CATNAME[c]+'</span><i><u data-w="'+(v?Math.min(100,eur(v)/max*100):0)+'"></u></i><em>'+(v?money(eur(v),v.approx):'—')+'</em></div>'});
+ $('#bars').innerHTML=h;requestAnimationFrame(function(){requestAnimationFrame(function(){$$('#bars u').forEach(function(u){u.style.width=u.dataset.w+'%'})})})}
+
+/* ---------- RENDER: MODE BLOCKS ---------- */
+var BLOCKS=[
+ {id:'train',cat:'train',modes:['sn','snc','combo','got'],h:'Потяг',lead:'Найкомфортніше: сидиш або лежиш, їси, дивишся у вікно. Є пряма денна лінія та складніші варіанти.',facts:[['Відстань','808 км'],['Прямий поїзд','11 год 10 хв'],['Найдешевше','≈ €64 (16–17 груд)'],['Безпека','5 / 5']]},
+ {id:'night',cat:'night',modes:['rdc','snn'],h:'Нічний поїзд',lead:'Спиш і прокидаєшся в Гамбурзі. Є сидяче місце, кушетка (6 осіб) і спальне купе (2 особи) зі сніданком.',facts:[['Виїзд','16:34 (19 груд о 15:00)'],['Прибуття','05:44–06:06 вранці'],['Сидяче місце','€61–77'],['Кушетка / спальне','€127–145 / €170–213'],['Безпека','4 / 5']]},
+ {id:'bus',cat:'bus',modes:['bus'],h:'Автобус',lead:'Найпростіший, але найдовший спосіб. Прямий рейс FlixBus близько 15 год 20 хв.',facts:[['Тривалість','15 год 20 хв'],['Ціна (13 груд)','від €82'],['Середня','≈ €100'],['Безпека','4 / 5']]},
+ {id:'air',cat:'air',modes:['air'],h:'Літак',lead:'Найшвидше: 1 год 30 хв у повітрі. Але ще дорога до аеропорту й назад.',facts:[['Політ','1 год 30 хв'],['Найдешевше туди','€102 (16 груд)'],['Найдешевше назад','€95 (4 січ)'],['Безпека','5 / 5']]},
+ {id:'ferry',cat:'ferry',modes:['ferry'],h:'Пором (екзотика)',lead:'Нічний пором Stena Line з Гетеборга до Кіля й поїзд до Гамбурга. Для любителів подорожей, не для швидкості.',facts:[['Пором','≈ 14,5 год'],['Далі','Кіль → Гамбург ≈ 1 год 20'],['Усього','≈ 24 год'],['Безпека','4 / 5']]}
+];
+function meter(n){var h='<div class="meter">';for(var i=1;i<=5;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>'}
+function matrixFor(cat,name){
+ function cell(dir,d){var L=list(dir,d).filter(function(o){return o.cat===cat}).sort(byPrice);
+  if(!L.length)return'<span class="muted">—</span>';
+  return L.map(function(o){var e=eur(o);var nm=o.cat==='air'?o.air:o.mode==='rdc'?o.op.split(' · ')[1]:'';var t=(nm?nm+' ':'')+(o.dep==='—'?o.op:o.dep+'→'+o.arr)+(o.soldOut?' · немає місць':e!=null?' · '+money(e,o.approx):' · ціну перевірте');
+   return'<button class="mx'+(o.soldOut||o.bad?' so':'')+'" data-id="'+o.id+'">'+esc(t)+'</button>'}).join('')}
+ var h='<div class="sc-wrap"><table class="matrix"><tr><th colspan="2" class="mxh">'+name+': усі дати та ціни</th></tr><tr><th>Дата</th><th>Варіанти</th></tr>';
+ OUT_DATES.forEach(function(d){h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+cell('out',d)+'</td></tr>'});
+ h+='<tr><td colspan="2" style="padding-top:16px"><b>Назад</b></td></tr>';
+ RET_DATES.forEach(function(d){h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+cell('ret',d)+'</td></tr>'});
+ return h+'</table></div>'}
+function renderBlocks(){
+ var h='';BLOCKS.forEach(function(b){
+  h+='<article class="mode reveal" id="m-'+b.id+'"><div class="eyebrow mtag">'+ic(MODES[b.modes[0]].icon)+' '+b.h+'</div><h3>'+b.h+'</h3><p class="lead">'+b.lead+'</p><div class="facts">'+b.facts.map(function(f){return'<div class="fact"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>'}).join('')+'</div>';
+  b.modes.forEach(function(k){var m=MODES[k];
+   h+='<details'+(k===b.modes[0]?' open':'')+'><summary>'+esc(m.title)+'</summary><div class="bd"><p>'+m.intro+'</p><p class="small muted">'+esc(m.stops)+'</p><div class="grid2" style="margin-top:12px"><div><b>Плюси</b><ul class="pc pro">'+m.pros.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div><div><b>Мінуси</b><ul class="pc con">'+m.cons.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div></div><p style="margin-top:12px"><b>Безпека (наша оцінка, не офіційна)</b></p>'+meter(m.safety)+'<p style="margin-top:12px"><b>Як купити</b></p><ol>'+m.how.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><p style="margin-top:12px"><b>Поради</b></p><ul>'+m.tips.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div class="links">'+linksHTML(m,null)+'</div></div></details>'});
+  h+='<h3 style="margin-top:22px;font-size:18px">'+b.h+': усі дати та ціни</h3>'+matrixFor(b.cat,b.h)+'</article>'});
+ $('#modeBlocks').innerHTML=h}
+function linksHTML(m,o){return m.links.map(function(l,i){var u=l[1]==='__GF__'?(o?gf(o):'https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from ARN to HAM on 2026-12-21 one way')+'&curr=EUR'):l[1];return'<a class="btn'+(i?' ghost':'')+'" target="_blank" rel="noopener" href="'+u+'">'+esc(l[0])+' '+ic('ext')+'</a>'}).join('')}
+
+/* ---------- SHEET ---------- */
+function pre(o){return o.pre!=null?o.pre:S.pre}
+function openSheet(id){
+ var o=OPTS.filter(function(x){return x.id===id})[0];if(!o)return;var m=MODES[o.mode],e=eur(o);
+ var from=o.dir==='out'?'Стокгольм':'Гамбург',to=o.dir==='out'?'Гамбург':'Стокгольм';
+ var h='<div class="eyebrow">'+ic(m.icon)+' '+CATNAME[o.cat]+' · '+wd(o.date)+', '+dlab(o.date)+'</div><h3>'+esc(m.title)+'</h3><p class="muted">'+esc(o.op)+' · '+from+' → '+to+'</p>';
+ h+='<div style="margin:16px 0">'+(e!=null?'<div class="big">'+money(e,o.approx)+'</div><div class="small muted">'+(o.cur==='SEK'?Math.round(o.price).toLocaleString('uk')+' SEK за 1 особу · ':'')+'за '+S.pax+' '+(S.pax>1?'осіб':'особу')+' ≈ <b style="color:#fff">'+money(e*S.pax,o.approx)+'</b>'+(o.seatNote?'<br>'+o.seatNote:'')+'</div>':'<div class="big" style="font-size:28px">'+(o.soldOut?'Розпродано':'Ціни нема')+'</div>')+'</div>';
+ h+='<div class="facts"><div class="fact"><span>Відправлення</span><b>'+(o.dep)+'</b></div><div class="fact"><span>Прибуття</span><b>'+o.arr+(o.plus?' <small>(+1 день)</small>':'')+'</b></div><div class="fact"><span>У дорозі</span><b>'+hm(o.dur)+'</b></div><div class="fact"><span>Пересадки</span><b>'+(o.ch?o.ch:'немає')+'</b></div></div>';
+ if(o.note)h+='<div class="note"><svg class="i"><use href="#i-info"/></svg><div>'+esc(o.note)+'</div></div>';
+ h+='<p style="margin-top:16px">'+m.intro+'</p><p class="small muted">'+esc(m.stops)+'</p>';
+ h+=routeHTML(o)+buyBox(o);
+ h+='<div class="grid2" style="margin-top:12px"><div><b>Плюси</b><ul class="pc pro">'+m.pros.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div><div><b>Мінуси</b><ul class="pc con">'+m.cons.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div></div>';
+ h+='<p style="margin-top:14px"><b>Безпека (наша оцінка, не офіційна)</b></p>'+meter(m.safety);
+ h+='<p style="margin-top:14px"><b>Як купити</b></p><ol style="padding-left:20px;margin-top:6px">'+m.how.map(function(x){return'<li style="margin:4px 0">'+x+'</li>'}).join('')+'</ol>';
+ h+='<p style="margin-top:14px"><b>Поради</b></p><ul style="padding-left:20px;margin-top:6px">'+m.tips.map(function(x){return'<li style="margin:4px 0">'+x+'</li>'}).join('')+'</ul>';
+ h+='<div class="links">'+linksHTML(m,o)+'</div><div class="links"><button class="btn ghost" data-pick="'+o.id+'">Додати в калькулятор</button></div>';
+ h=h.replace('<h3>'+esc(m.title)+'</h3>','<h3>'+esc(m.title)+'</h3><p class="small" style="margin-top:6px"><b>Хто це:</b> '+esc(WHO(o))+'</p>'+(o.cat==='air'?'<p class="small muted">ARN = аеропорт Стокгольм Arlanda, HAM = аеропорт Гамбурга. SAS = Scandinavian Airlines. Eurowings = бюджетна авіакомпанія: у найдешевшому тарифі валіза за окрему плату.</p>':''));
+ $('#sc').innerHTML=h;var rt0=$('#sc .rt');if(rt0){var ls0=rt0.querySelector('.rs:last-child');rt0.style.setProperty('--end',(ls0.offsetTop+14)+'px')}$('#sheet').classList.add('open');$('#sheet').setAttribute('aria-hidden','false');$('#pn').scrollTop=0;document.body.style.overflow='hidden';$('#fl').classList.add('h')}
+function closeSheet(){$('#sheet').classList.remove('open');$('#sheet').setAttribute('aria-hidden','true');document.body.style.overflow='';floatCheck()}
+/* ---------- МАРШРУТ (анімований) і дані для купівлі ---------- */
+function routeSteps(o){
+ var out=o.dir==='out',A=[],m=o.mode,c=o.cat;
+ function S(i,t,s,tm,mn){A.push({i:i,t:t,s:s||'',tm:tm||'',mn:mn?1:0})}
+ var plus=o.plus?' (наступного дня)':'';
+ function toSth(){S('train','Поїзд Карлстад → Стокгольм C','SJ або Vy, 2 год 44 хв – 3 год, ≈ €24–32 з людини. Розклад і квиток: sj.se.')}
+ function fromSth(){S('train','Поїзд Стокгольм C → Карлстад','≈ 3 год, ≈ €24–32. Час останнього потяга перевірте на sj.se.')}
+ if(out){
+  S('pin','Карлстад','Тут починається дорога.');
+  if(m==='got'||m==='ferry')S('train','Поїзд Карлстад → Гетеборг','≈ 3 год, ≈ €25 (орієнтир, не перевірялось).');else toSth();
+  if(c==='air'){
+   S('train','Стокгольм C → аеропорт Arlanda','Arlanda Express ≈ 20 хв (ціна на arlandaexpress.com).');
+   S('air','Аеропорт Arlanda (ARN)','Приїхати за 2 години до вильоту: реєстрація, багаж, контроль безпеки.','вильот '+o.dep,1);
+   S('air','Політ: '+o.air,'Прямий рейс без пересадок, 1 год 30 хв.');
+   S('air','Аеропорт Гамбурга (HAM)','Забираєш багаж і йдеш за знаками S1.','прибуття '+o.arr,1);
+   S('train','Електричка S1 до Hamburg Hbf','≈ 25 хв, квиток в автоматі. Німецька не потрібна.');
+   S('pin','Hamburg Hbf','Ілля зустрічає.','',1);
+  }else if(c==='bus'){
+   S('bus','Стокгольм: зупинка FlixBus','Зупинок кілька (St Eriksplan, Liljeholmen та інші). Дивіться у квитку, яка саме ваша.','відправлення '+o.dep,1);
+   S('bus','Автобус FlixBus до Гамбурга','Прямий, ≈ 15 год 20 хв і довше. По дорозі короткі зупинки.');
+   S('pin','Гамбург, автовокзал ZOB біля Hbf','Ілля зустрічає.','',1);
+  }else if(m==='ferry'){
+   S('ferry','Порт Гетеборг (Stena Line)','Реєстрація на пором ≈ за годину.','≈ 17:45',1);
+   S('ferry','Нічний пором до Кіля','≈ 15 годин, каюта, їдальня.');
+   S('ferry','Кіль, порт Schwedenkai','Висадка вранці.','≈ 09:15',1);
+   S('train','Поїзд Кіль → Гамбург','≈ 1 год 20 хв (bahn.de).');
+   S('pin','Hamburg Hbf','Ілля зустрічає.','',1);
+  }else if(m==='got'){
+   S('train','Гетеборг: поїзд до Гамбурга','Відправлення 14:25, 1 пересадка.','14:25',1);
+   S('train','Дорога до Гамбурга','8 год 31 хв, ≈ €106 (Google, 21 грудня).');
+   S('pin','Hamburg Hbf','Ілля зустрічає.','22:56',1);
+  }else if(m==='combo'){
+   S('train','Стокгольм C: поїзд до Копенгагена','SJ, 5 год 37 хв, від €70.','',1);
+   S('pin','Копенгаген','Пересадка: залиш 1,5–2 години запасу, бо квитки окремі.');
+   S('train','Поїзд Копенгаген → Гамбург','DB/DSB, ≈ 4 год 36–44 хв, €57–89.');
+   S('pin','Hamburg Hbf','Ілля зустрічає.','',1);
+  }else{
+   S('pin','Стокгольм C','Центральний вокзал.',o.dep==='—'?'':'відправлення '+o.dep,1);
+   S(c==='night'?'night':'train',(c==='night'?'Нічний поїзд: ':'Поїзд: ')+o.op.replace(/^Нічний поїзд RDC · /,'RDC · '),'Через Мальме та Копенгаген (Данія) до Німеччини. У дорозі '+hm(o.dur)+(o.ch?', 1 пересадка':', без пересадок')+(c==='night'?'. Ніч спиш у поїзді.':'.'));
+   S('pin',pl(o,'to'),'Ілля зустрічає.','прибуття '+o.arr+plus,1);
+  }
+ }else{
+  S('pin','Гамбург','Ілля проводжає.');
+  if(c==='air'){
+   S('train','Електричка S1: Hamburg Hbf → аеропорт','≈ 25 хв. Приїхати в аеропорт за 2 години до вильоту.');
+   S('air','Аеропорт Гамбурга (HAM)','Реєстрація, багаж, контроль безпеки.','вильот '+o.dep,1);
+   S('air','Політ: '+o.air,'Прямий рейс, 1 год 30 хв.');
+   S('air','Аеропорт Arlanda (ARN)','Виходиш у зал прильоту.','прибуття '+o.arr,1);
+   S('train','Arlanda → Стокгольм C','Arlanda Express ≈ 20 хв.');
+   fromSth();
+  }else if(c==='bus'){
+   S('bus','Гамбург, автовокзал ZOB','Біля головного вокзалу.','відправлення '+o.dep,1);
+   S('bus','Автобус FlixBus до Стокгольма','≈ 15 год 20 хв і довше.');
+   S('pin','Стокгольм','Зупинка FlixBus, далі на вокзал.','',1);
+   fromSth();
+  }else if(m==='combo'){
+   S('train','Поїзд Гамбург → Копенгаген','DB/DSB, ≈ 4 год 36–44 хв.','',1);
+   S('pin','Копенгаген','Пересадка, запас 1,5–2 години.');
+   S('train','Поїзд Копенгаген → Стокгольм','SJ, 5 год 37 хв.');
+   fromSth();
+  }else{
+   S('pin',pl(o,'from'),'Станція відправлення.','відправлення '+o.dep,1);
+   S(c==='night'?'night':'train',(c==='night'?'Нічний поїзд: ':'Поїзд: ')+o.op.replace(/^Нічний поїзд RDC · /,'RDC · '),'Через Данію та Мальме. У дорозі '+hm(o.dur)+(o.ch?', 1 пересадка':', без пересадок')+'.');
+   S('pin','Стокгольм C','Приїзд.','прибуття '+o.arr+plus,1);
+   fromSth();
+  }
+  S('pin','Карлстад','Ви вдома.','',1);
+ }
+ return A}
+function routeHTML(o){
+ var A=routeSteps(o);
+ return'<h3 style="margin-top:20px;font-size:17px">Маршрут крок за кроком</h3><div class="rt"><i class="fill"></i><i class="dot"></i>'+A.map(function(s,i){return'<div class="rs'+(s.mn?' mn':'')+'" style="animation-delay:'+(0.25+i*0.28)+'s"><span class="nd">'+ic(s.i)+'</span><b>'+esc(s.t)+(s.tm?' <em>'+esc(s.tm)+'</em>':'')+'</b>'+(s.s?'<small>'+esc(s.s)+'</small>':'')+'</div>'}).join('')+'</div>'}
+function fmtD(s){var d=pd(s);return('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
+function buyBox(o){
+ var e=eur(o),rows=[],out=o.dir==='out',m=o.mode,c=o.cat;
+ var rail=(c==='train'||c==='night');
+ if(c==='air'){rows.push(['Звідки',out?'Stockholm Arlanda (ARN)':'Hamburg (HAM)']);rows.push(['Куди',out?'Hamburg (HAM)':'Stockholm Arlanda (ARN)']);rows.push(['Рейс',o.air+', вильот '+o.dep+', прибуття '+o.arr]);rows.push(['Тариф','Economy / Basic. Перевірте, чи є багаж: дешевий тариф без валізи'])}
+ else if(c==='bus'){rows.push(['Звідки',out?'Stockholm':'Hamburg']);rows.push(['Куди',out?'Hamburg':'Stockholm']);rows.push(['Час','Оберіть рейс зі списку на сайті (2–3 на добу)'])}
+ else if(m==='rdc'){rows.push(['Звідки',out?'Stockholm C':'Hamburg']);rows.push(['Куди',out?'Hamburg':'Stockholm C']);rows.push(['Вкладка на сайті',o.op.indexOf('сидяче')>-1?'Seat':o.op.indexOf('кушетка')>-1?'Couchette':'Sleeper']);rows.push(['Тариф','Saver (дешевше, без повернення) або Standard (можна повернути)']);rows.push(['Відправлення',o.dep+(out?' зі Стокгольма':' з Гамбурга')])}
+ else if(m==='combo'||m==='got'||m==='ferry'){rows.push(['Куди їдеш','Hamburg Hbf']);rows.push(['Порада','Цей варіант складається з кількох квитків: див. кроки купівлі нижче'])}
+ else{rows.push(['Звідки',out?'Stockholm C':'Hamburg Hbf']);rows.push(['Куди',out?'Hamburg Hbf':'Stockholm C']);rows.push(['Тип квитка','One way (в один бік)']);if(o.dep!=='—')rows.push(['Поїзд','відправлення '+o.dep])}
+ rows.splice(2,0,['Дата',fmtD(o.date)]);
+ rows.push(['Скільки людей',S.pax+' дорослих']);
+ if(e!=null)rows.push(['Скільки має бути в цінi',(o.cur==='SEK'?Math.round(o.price)+' SEK':'€'+Math.round(e))+' за 1 людину (на 12 грудня). Якщо на сайті більше, ціна вже змінилась.']);
+ return'<h3 style="margin-top:20px;font-size:17px">Що вписати на сайті купівлі</h3><p class="small muted">Натисніть «Копіювати» біля потрібного рядка й встав на сайті. Так не треба нічого шукати.</p><div class="buy">'+rows.map(function(r){return'<div class="br"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b><button class="cp" data-copy="'+esc(r[1]).replace(/"/g,'&quot;')+'">Копіювати</button></div>'}).join('')+'</div>'}
+function timeline(o){
+ var out=o.dir==='out',s='';
+ var kar='Карлстад → Стокгольм C: поїзди SJ та Vy, 2 год 44 хв – 3 год, ≈ €24–32. Ранкові відправлення перевірте на sj.se.';
+ var main=esc(o.op)+': '+tstr(o)+', '+hm(o.dur);
+ var end=out?(o.cat==='air'?'Hamburg Airport (HAM): знаки S1 до Hbf (≈25 хв), або Ілля зустрічає.':'Прибуття: Hamburg Hbf. Ілля зустрічає.'):(o.cat==='air'?'Arlanda (ARN) → поїзд до Стокгольма C → поїзд до Карлстада. Перевірте останній потяг: після пізнього прильоту можлива ніч у Стокгольмі.':'Стокгольм C → поїзд до Карлстада (перевірте останній потяг на sj.se).');
+ var start=out?'Карлстад. Виїзд.':'Hamburg: Ілля проводжає.';
+ if(o.mode==='got'||o.mode==='ferry'){kar='Карлстад → Гетеборг: поїзд ≈ 3 год, ≈ €25 (орієнтир, не перевіряв).'}
+ if(out){s+='<div>'+start+'</div><div>'+kar+'</div>';
+  if(o.mode==='sn')s+='<div>Увага: поїзд відправляється з Стокгольма о 10:45. Безпечніше приїхати у Стокгольм напередодні.</div>';
+  if(o.cat==='air')s+='<div>Стокгольм C → Arlanda: Arlanda Express ≈20 хв (ціну перевірте на arlandaexpress.com).</div>';
+  s+='<div class="main">'+main+'</div><div>'+end+'</div>'}
+ else{s+='<div>'+start+'</div>';
+  if(o.cat==='air')s+='<div>Hamburg Hbf → S1 до аеропорту ≈25 хв, приїхати за 2 год до вильоту.</div>';
+  s+='<div class="main">'+main+'</div><div>'+end+'</div>'}
+ return s}
+
+/* ---------- CALC ---------- */
+function validOf(dir,d){return list(dir,d).filter(function(o){return !o.soldOut&&!o.bad}).sort(function(a,b){return byPrice(a,b)})}
+function fillCalc(keepSel){
+ [['out','cOut'],['ret','cRet']].forEach(function(c){var d=cur(c[0]);var L=validOf(c[0],d);var sel=$('#'+c[1]);var prev=sel.value;
+  var h='';L.forEach(function(o){var e=eur(o);h+='<option value="'+o.id+'">'+(e!=null?money(e,o.approx):'ціни нема')+' · '+o.op+(o.arr==='—'?'':' · '+o.dep+'→'+o.arr)+'</option>'});
+  h+='<option value="custom">Своя ціна…</option>';sel.innerHTML=h;
+  var pick=(keepSel&&prev&&sel.querySelector('option[value="'+prev+'"]'))?prev:(L.filter(function(o){return !o.pricey&&!o.approx&&o.price!=null})[0]||L.filter(function(o){return o.price!=null})[0]||{id:'custom'}).id;sel.value=pick});
+ $('#cOutL').textContent=dlab(S.out);$('#cRetL').textContent=dlab(S.ret)}
+function calc(){
+ var oo=OPTS.filter(function(x){return x.id===$('#cOut').value})[0],ro=OPTS.filter(function(x){return x.id===$('#cRet').value})[0];
+ var eo=oo?eur(oo):null,er=ro?eur(ro):null;
+ var po=$('#incPre').checked?(oo?pre(oo):S.pre):0,pr=$('#incPre').checked?(ro?pre(ro):S.pre):0;
+ var ex=+$('#extra').value||0;
+ var per=(eo||0)+(er||0)+po+pr;var all=per*S.pax+ex;
+ var miss=(eo==null||er==null);
+ $('#tAll').textContent=miss?'≈ '+money(all):money(all);
+ $('#tPer').textContent=money(per)+' за людину в обидва боки'+(miss?' · одного з варіантів ціни нема, сума неповна':'');
+ var oneWay=(eo||0)+po;var pctV=Math.min(100,oneWay/400*100);
+ var u=$('#bud');u.style.width=pctV+'%';u.style.background=oneWay<250?'var(--ok)':oneWay<400?'var(--warn)':'var(--bad)';
+ $('#budL').textContent='Дорога туди ≈ '+money(oneWay)+' з людини. Від €400 в один бік уже вважається дорого.';
+ var L='';
+ L+='<div class="line"><span>Туди ('+dlab(S.out)+')</span><b>'+(eo!=null?money(eo*S.pax,oo&&oo.approx):'—')+'</b></div>';
+ L+='<div class="line"><span>Назад ('+dlab(S.ret)+')</span><b>'+(er!=null?money(er*S.pax,ro&&ro.approx):'—')+'</b></div>';
+ if($('#incPre').checked)L+='<div class="line"><span>Карлстад ↔ Стокгольм</span><b>'+money((po+pr)*S.pax)+'</b></div>';
+ if(ex)L+='<div class="line"><span>Інше</span><b>'+money(ex)+'</b></div>';
+ L+='<div class="line"><span>Людей</span><b>'+S.pax+'</b></div>';
+ $('#tLines').innerHTML=L;
+ $('#flT').innerHTML='<b>'+dlab(S.out)+'</b> → <b>'+dlab(S.ret)+'</b> · '+S.pax+' ос. · '+money(all);
+ S._sum='План: '+dlab(S.out)+' Карлстад → Гамбург ('+(oo?oo.op+' '+(oo.dep==='—'?'':oo.dep+'→'+oo.arr):'—')+'), назад '+dlab(S.ret)+' ('+(ro?ro.op+' '+(ro.dep==='—'?'':ro.dep+'→'+ro.arr):'—')+'). Людей: '+S.pax+'. Разом ≈ '+money(all)+'.'}
+
+/* ---------- VERDICT ---------- */
+function findO(dir,d,f){return list(dir,d).filter(function(o){return valid(o)&&!o.approx&&!o.pricey&&f(o)}).sort(byPrice)[0]}
+function renderReco(){
+ var P=[
+  {t:'Найдешевша поїздка',s:'Виїзд 17 грудня прямим денним поїздом без пересадок: це найдешевший спосіб доїхати. Назад літаком 4 січня: це найдешевше повернення.',o:findO('out','2026-12-17',function(o){return o.mode==='sn'}),r:findO('ret','2027-01-04',function(o){return o.cat==='air'})},
+  {t:'Якщо виїжджати після 20 грудня',s:'21 грудня — найдешевший з пізніх днів: літак коштує €112–114, а прямий поїзд уже дорогий. Назад літаком 3 січня: на день раніше, ніж 4-го, і лише трохи дорожче.',o:findO('out','2026-12-21',function(o){return o.cat==='air'}),r:findO('ret','2027-01-03',function(o){return o.cat==='air'})},
+  {t:'Щоб виспатись у дорозі',s:'22 грудня нічний поїзд: кушетка (спальне місце в купе на 6 людей), приїзд уранці, готель не потрібен. Це єдиний недорогий нічний варіант на ваші дати. Назад літаком 4 січня.',o:findO('out','2026-12-22',function(o){return o.mode==='rdc'&&o.op.indexOf('кушетка')>-1}),r:findO('ret','2027-01-04',function(o){return o.cat==='air'})}
+ ];
+ var chk=$('#incPre')&&$('#incPre').checked;
+ var h='<div class="reco">'+P.map(function(p,i){
+  if(!p.o||!p.r)return'';
+  var eo=eur(p.o),er=eur(p.r),per=eo+er+(chk?2*S.pre:0),all=per*S.pax;
+  return'<div class="rc'+(i===0?' best':'')+'"><div class="rk">'+(i===0?'Найвигідніше':'Варіант '+(i+1))+'</div><h4>'+p.t+'</h4><p>'+p.s+'</p><div class="rl2"><div><span>Туди · '+wd(p.o.date)+' '+dlab(p.o.date)+'</span><b>'+esc(p.o.op)+'</b><small>'+tstr(p.o)+' · '+money(eo)+' за людину</small></div><div><span>Назад · '+wd(p.r.date)+' '+dlab(p.r.date)+'</span><b>'+esc(p.r.op)+'</b><small>'+tstr(p.r)+' · '+money(er)+' за людину</small></div></div><div class="rtot"><b>≈ '+money(all)+'</b><span> за '+S.pax+' '+(S.pax>1?'осіб':'особу')+' в обидва боки'+(chk?' з дорогою Карлстад ↔ Стокгольм':'')+'</span></div><button class="btn" data-plan="'+p.o.id+','+p.r.id+'">Підставити в калькулятор</button></div>'}).join('')+'</div>';
+ h+='<div class="note" style="margin-top:14px"><svg class="i"><use href="#i-warn"/></svg><div><b>Дати, яких краще уникати.</b> 18, 19 і 20 грудня: прямого поїзда немає, літаки коштують €128–182, а поїзд з пересадкою від €204 до €568. 23 грудня: прямий поїзд розпроданий, і це вже майже свята, тому місць лишається мало. 2 січня назад: є тільки літак (€125) і автобус.</div></div>';
+ $('#vReco').innerHTML=h}
+function renderVerdict(){
+ var h='';[['out','Туди'],['ret','Назад']].forEach(function(p){
+  var d=cur(p[0]),L=list(p[0],d),f=flagsFor(L);h+='<h3 style="margin-top:20px;font-size:17px;color:var(--mut)">'+p[1]+' · '+dlab(d)+', '+wd(d)+'</h3><div class="picks">';
+  [['cheap','Найдешевше'],['fast','Найшвидше'],['best','Найкращий баланс']].forEach(function(k){var o=OPTS.filter(function(x){return x.id===f[k[0]]})[0];
+   h+=o?'<button class="pick" data-id="'+o.id+'"><div class="k">'+k[1]+'</div><b>'+money(eur(o))+'</b><span>'+esc(o.op)+' · '+hm(o.dur)+'</span></button>':'<div class="pick"><div class="k">'+k[1]+'</div><span>—</span></div>'});
+  h+='</div>'});
+ $('#vDyn').innerHTML=h}
+function renderSummary(){
+ var h='<tr><th>Дата виїзду</th><th>Поїзд</th><th>Нічний</th><th>Літак</th><th>Що брати</th></tr>';
+ var rec={'2026-12-16':'Прямий поїзд Snälltåget (699 SEK): найкращий варіант.','2026-12-17':'Прямий поїзд (699 SEK) або нічний RDC з 17-го (прибуття 18-го о 05:44).','2026-12-18':'Літак Eurowings 12:25 за €144. Поїзд з пересадкою 2 248 SEK не вартий.','2026-12-19':'Нічний поїзд RDC 15:00: сидяче €77, кушетка €145 (спальне розпродане). Літак €182 дорожчий. Найкращий: нічний поїзд.','2026-12-20':'Літак €128 (08:15) чи €144 (20:50).','2026-12-21':'Літак €112–114. Прямий поїзд 1 799 SEK дорожчий.','2026-12-22':'Літак €131. Нічний поїзд RDC 16:34: сидяче €68, кушетка €128, спальне €170. Прямий поїзд розпроданий.','2026-12-23':'Літак €112–122. Поїзд розпродано.'};
+ OUT_DATES.forEach(function(d){var L=list('out',d);function best(c){var v=L.filter(function(o){return o.cat===c&&valid(o)&&!o.approx&&!o.pricey}).sort(byPrice)[0];return v?money(eur(v))+' · '+v.dep:'—'}
+  var tr=L.filter(function(o){return o.mode==='sn'||o.mode==='snc'}).filter(function(o){return o.soldOut}).length&&!L.some(function(o){return o.mode==='sn'&&valid(o)})?'<span class="tag r">розпродано</span>':best('train');
+  h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+tr+'</td><td>'+best('night')+'</td><td>'+best('air')+'</td><td>'+rec[d]+'</td></tr>'});
+ h+='<tr><th colspan="5" style="padding-top:20px">Назад</th></tr>';
+ var rr={'2027-01-02':'Тільки літак: Eurowings 18:55 за €125. Поїзда Snälltåget нема.','2027-01-03':'Літак Eurowings 18:40 за €115 або SAS 10:30 за €149. Поїзд з пересадкою 1 998 SEK не варто.','2027-01-04':'Літак Eurowings 11:55 за €95 (найдешевше). Нічний поїзд RDC: сидяче €77, спальне €255. Прямий поїзд Snälltåget 1 499 SEK (≈ €136).'};
+ RET_DATES.forEach(function(d){var L=list('ret',d);function best(c){var v=L.filter(function(o){return o.cat===c&&valid(o)&&!o.approx&&!o.pricey}).sort(byPrice)[0];return v?money(eur(v))+' · '+v.dep:'—'}
+  h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+best('train')+'</td><td>'+best('night')+'</td><td>'+best('air')+'</td><td>'+rr[d]+'</td></tr>'});
+ $('#sumTbl').innerHTML=h}
+function renderStatic(){
+ var V=[['Потяг','Найкращий вибір 16–17 грудня: Snälltåget напряму, 699 SEK (≈ €64), 11 год 10 хв, без пересадок. 21 грудня 1 799 SEK (≈ €164) уже дорожче літака. 22–23 грудня розпродано. Назад 4 січня прямий поїзд 1 499 SEK (≈ €136).','Безпечність 5/5'],
+ ['Нічний поїзд','Нічний поїзд RDC їздить зі Стокгольма лише 17, 19 і 22 грудня (у продажу також 15, 26 та 29 грудня). Ціни за одну людину: 17 грудня сидяче €61, спальне €212 (кушеток немає); 19 грудня сидяче €77, кушетка €145, спальне розпродане; 22 грудня сидяче €68, кушетка €128, спальне €170. Назад лише в понеділок, середу й п’ятницю: 4 січня сидяче €77, спальне €255, кушеток немає. Дорожче за літак, якщо брати спальне, але ви їдете вночі й не платите за готель.','Безпечність 4/5'],
+ ['Автобус','Прямий FlixBus 15 год 20 хв, від €82 (середня €100). Дешево, але виснажливо. Підійде як запасний, коли поїзди розпродані.','Безпечність 4/5'],
+ ['Літак','Найдешевше й найшвидше на більшість дат, особливо 18–23 грудня та назад: €95–€182. Прямі рейси Eurowings і SAS, 1 год 30 хв. Додайте дорогу до аеропорту та багаж.','Безпечність 5/5'],
+ ['Пором','Гетеборг → Кіль → Гамбург: ≈ 24 години й дорожче. Тільки якщо подорож — мета сама по собі.','Безпечність 4/5'],
+ ['Загальний висновок','Якщо виїжджають 16–17 грудня: прямий поїзд Snälltåget. Якщо 18–23 грудня: літак із Arlanda (€112–182). Назад 3–4 січня: літак (€95–115). Це найкращий баланс ціни, часу й безпеки. Нічний RDC — приємна альтернатива, якщо потрібно виїхати 17 грудня ввечері.','']];
+ $('#vStatic').innerHTML=V.map(function(v){return'<div class="vrow reveal"><div><h3>'+v[0]+'</h3><div class="sc">'+v[2]+'</div></div><p>'+v[1]+'</p></div>'}).join('')}
+function renderSafe(){
+ var V=[['Потяг','5','Людні вагони, провідники, камери на вокзалах. Проблем із безпекою вдень майже не буває.'],['Нічний поїзд','4','Купе замикається зсередини, провідник у вагоні всю ніч. Є жіночі купе. Сидіти вночі в звичайному сидінні мандрівники не радять.'],['Автобус','4','Багато пасажирів, водії, зупинки в містах. Уночі менше обслуги, тримайте речі при собі.'],['Літак','5','Контроль безпеки, перевірка документів, люди скрізь. Це безпечніше за все інше.'],['Пором','4','Екіпаж, каюти, що замикаються. Складність лише в хитавиці та довжині шляху.']];
+ $('#safeBlock').innerHTML=V.map(function(v){return'<div class="vrow reveal"><div><h3>'+v[0]+'</h3>'+meter(+v[1])+'</div><p>'+v[2]+'</p></div>'}).join('')}
+function renderSrc(){
+ var L=[['Snälltåget (бронювання)','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Snälltåget (розклад)','https://www.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['RDC EuroNight (бронювання)','https://www.nachtexpress.de/en/booking'],['seat61 нічний поїзд','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-sleeper-train.htm'],['seat61 денний поїзд','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-day-train.htm'],['Google Flights ARN → HAM','https://www.google.com/travel/flights?q=Flights%20from%20ARN%20to%20HAM%20one%20way&curr=EUR'],['Eurowings','https://www.eurowings.com/en.html'],['SAS','https://www.flysas.com/en/'],['FlixBus','https://global.flixbus.com/bus-routes/bus-stockholm-hamburg'],['SJ (Швеція)','https://www.sj.se/en'],['Deutsche Bahn / DB Navigator','https://www.bahn.de/en'],['Omio Карлстад → Стокгольм','https://www.omio.com/trains/karlstad/stockholm'],['Arlanda Express','https://www.arlandaexpress.com/'],['Hamburg Airport','https://www.hamburg-airport.de/en'],['Stena Line','https://www.stenaline.com/']];
+ $('#srcLinks').innerHTML=L.map(function(l){return'<a class="btn ghost" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+' '+ic('ext')+'</a>'}).join('')}
+function heroStats(){
+ var tr=OPTS.filter(function(o){return o.mode==='sn'&&valid(o)}).sort(byPrice)[0];var ai=OPTS.filter(function(o){return o.cat==='air'&&valid(o)}).sort(byPrice)[0];
+ $('#hs1').textContent=tr?money(eur(tr)):'—';$('#hs2').textContent=ai?money(eur(ai)):'—'}
+
+/* ---------- UPDATE ---------- */
+function updateAll(keep){renderChips();renderList();fillCalc(keep);calc();renderVerdict();renderReco();renderSummary();heroStats();save()}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',function(e){
+ var t=e.target;
+ var cpb=t.closest('[data-copy]');if(cpb){var tx0=cpb.dataset.copy;var done=function(){cpb.textContent='Скопійовано';setTimeout(function(){cpb.textContent='Копіювати'},1600)};
+  (navigator.clipboard?navigator.clipboard.writeText(tx0):Promise.reject()).then(done,function(){try{var ta=document.createElement('textarea');ta.value=tx0;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(er){cpb.textContent=tx0}});return}
+ var chip=t.closest('.chip');if(chip){S[chip.dataset.dir]=chip.dataset.d;S.dir=chip.dataset.dir;updateAll(false);return}
+ var op=t.closest('[data-id]');if(op&&!t.closest('#sheet')){openSheet(op.dataset.id);return}
+ var tb=t.closest('#catTabs .tab');if(tb){S.cat=tb.dataset.c;renderList();return}
+ var dt=t.closest('#dirTabs .tab');if(dt){S.dir=dt.dataset.d;renderList();return}
+ var pl2=t.closest('[data-plan]');if(pl2){var ids=pl2.dataset.plan.split(',');var oo=OPTS.filter(function(x){return x.id===ids[0]})[0],rr=OPTS.filter(function(x){return x.id===ids[1]})[0];if(oo&&rr){S.out=oo.date;S.ret=rr.date;updateAll(false);$('#cOut').value=oo.id;$('#cRet').value=rr.id;calc();document.getElementById('calc').scrollIntoView({behavior:'smooth'})}return}
+ var pk=t.closest('[data-pick]');if(pk){var o=OPTS.filter(function(x){return x.id===pk.dataset.pick})[0];
+  if(o){S[o.dir]=o.date;updateAll(false);$('#'+(o.dir==='out'?'cOut':'cRet')).value=o.id;calc();closeSheet();document.getElementById('calc').scrollIntoView({behavior:'smooth'})}return}
+ if(t.closest('#sx')||t.id==='ov')closeSheet();
+ if(t.closest('#fl'))document.getElementById('calc').scrollIntoView({behavior:'smooth'});
+ if(t.closest('#up'))window.scrollTo({top:0,behavior:'smooth'});
+ if(t.closest('#pm')){S.pax=Math.max(1,S.pax-1);$('#pv').textContent=S.pax;updateAll(true)}
+ if(t.closest('#pp')){S.pax=Math.min(8,S.pax+1);$('#pv').textContent=S.pax;updateAll(true)}
+ if(t.closest('#copy')){var tx=S._sum||'';(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){$('#copyOk').textContent='Скопійовано, можна вставити в чат.'},function(){$('#copyOk').textContent=tx})}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+var tipEl=document.createElement('div');tipEl.className='ctip';document.body.appendChild(tipEl);
+document.addEventListener('mouseover',function(e){var c=e.target.closest?e.target.closest('.chip'):null;
+ if(!c){tipEl.classList.remove('on');return}
+ tipEl.textContent=c.dataset.tip;tipEl.className='ctip on'+(c.dataset.w==='1'?' w':'');
+ var r=c.getBoundingClientRect(),w=tipEl.offsetWidth;var x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);
+ tipEl.style.left=x+'px';tipEl.style.top=(r.bottom+8)+'px'});
+window.addEventListener('scroll',function(){tipEl.classList.remove('on')},{passive:true});
+$('#fx').addEventListener('input',function(){var v=parseFloat(this.value);if(v>=8&&v<=14){S.fx=v;updateAll(true)}});
+$('#cOut').addEventListener('change',calc);$('#cRet').addEventListener('change',calc);
+$('#incPre').addEventListener('change',calc);
+$('#preV').addEventListener('input',function(){S.pre=Math.max(0,+this.value||0);calc()});
+$('#extra').addEventListener('input',calc);
+
+/* ---------- REVEAL / NAV / SCROLL ---------- */
+function setupReveal(){
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');
+  $$('b[data-n]',en.target).forEach(count);if(en.target.matches&&en.target.matches('b[data-n]'))count(en.target);io.unobserve(en.target)}})},{threshold:.12});
+ $$('.reveal').forEach(function(el){io.observe(el)})}
+function count(b){if(b._d)return;b._d=1;var n=+b.dataset.n,t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);b.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+function revealNow(){$$('.reveal:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*0.95&&r.bottom>0){el.classList.add('in');$$('b[data-n]',el).forEach(count)}})}
+function floatCheck(){revealNow();var y=window.scrollY;var open=$('#sheet').classList.contains('open');
+ $('#fl').classList.toggle('h',open||y<500);$('#up').classList.toggle('h',y<700);
+ var h=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(h>0?y/h*100:0)+'%';
+ var cur='#top';$$('#nav a').forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=a.getAttribute('href')});
+ $$('#nav a').forEach(function(a){var on=a.getAttribute('href')===cur;a.classList.toggle('act',on);if(on&&!a._sc){a._sc=1}});}
+window.addEventListener('scroll',floatCheck,{passive:true});
+
+/* ---------- ЗАКРІПЛЕНА ШАПКА ТАБЛИЦЬ ---------- */
+var stk=document.createElement('div');stk.id='stk';stk.innerHTML='<div class="stkw"></div>';document.body.appendChild(stk);
+var stkW=stk.firstChild,stkBusy=false;
+function stkCheck(){
+ var navH=$('#nav').parentNode.offsetHeight,hit=null;
+ document.documentElement.style.setProperty('--navh',navH+'px');
+ var tbs=$$('.sc-wrap table');
+ for(var i=0;i<tbs.length;i++){var tb=tbs[i],r=tb.getBoundingClientRect(),row=tb.rows[0];
+  if(!row||!r.height)continue;var hh=row.getBoundingClientRect().height;
+  if(r.top<navH-1&&r.bottom>navH+hh+36){hit=tb;break}}
+ if(!hit){
+  var L=$('#list'),lr=L?L.getBoundingClientRect():null;
+  if(lr&&lr.height>80&&lr.top<navH-1&&lr.bottom>navH+70){
+   var html='<div class="ctxbar"><span class="ic">'+ic(CATICON[S.cat])+'</span><b>'+CATNAME[S.cat]+'</b><span>'+(S.dir==='out'?'Туди':'Назад')+' · '+wd(cur(S.dir))+' '+dlab(cur(S.dir))+'</span></div>';
+   if(stk._src!=='ctx'||stk._html!==html){stk._src='ctx';stk._html=html;stkW.innerHTML=html}
+   stk.style.cssText='display:block;top:'+navH+'px;left:'+lr.left+'px;width:'+lr.width+'px';
+   document.body.classList.remove('stkOn');return}
+  stk.style.display='none';document.body.classList.remove('stkOn');return}
+ var wrap=hit.parentNode,wr=wrap.getBoundingClientRect(),row=hit.rows[0];
+ if(stk._src!==row||stk._html!==row.innerHTML){stk._src=row;stk._html=row.innerHTML;
+  stkW.innerHTML='<table class="'+hit.className.replace('reveal','')+' stkT"><tr>'+row.innerHTML+'</tr></table>'}
+ var ct=stkW.firstChild,oc=row.cells,cc=ct.rows[0].cells;
+ ct.style.width=hit.getBoundingClientRect().width+'px';
+ for(var k=0;k<cc.length;k++){cc[k].style.width=oc[k].getBoundingClientRect().width+'px';cc[k].style.minWidth=cc[k].style.width}
+ ct.style.transform='translateX('+(-wrap.scrollLeft)+'px)';
+ cc[0].style.position='relative';cc[0].style.left=wrap.scrollLeft+'px';
+ document.body.classList.toggle('stkOn',!!hit.closest('.mode'));
+ stk.style.cssText='display:block;top:'+navH+'px;left:'+wr.left+'px;width:'+wr.width+'px'}
+function stkSched(){if(stkBusy)return;stkBusy=true;requestAnimationFrame(function(){stkBusy=false;stkCheck()})}
+window.addEventListener('scroll',stkSched,{passive:true});window.addEventListener('resize',stkSched);
+document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('sc-wrap'))stkSched()},true);
+
+/* ---------- INIT ---------- */
+$('#fx').value=S.fx;$('#pv').textContent=S.pax;
+renderBlocks();renderStatic();renderSafe();renderSrc();
+fillCalc(false);updateAll(true);
+setupReveal();floatCheck();setTimeout(revealNow,600);window.addEventListener('resize',revealNow);
+})();
+</script>
+</body>
+</html>
