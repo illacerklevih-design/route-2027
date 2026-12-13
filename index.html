@@ -242,6 +242,14 @@ details .bd p{margin-top:8px}
 details .bd ol,details .bd ul{padding-left:20px;margin-top:8px}
 details .bd li{margin:4px 0}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bn{border:1px solid var(--acc);background:rgba(241,56,0,.08);border-radius:8px;padding:16px;margin:18px 0}
+.bn h4{font-size:17px;margin:0 0 4px}
+.bn ul{padding-left:20px;margin-top:10px}
+.bn li{margin:6px 0;font-size:14.5px}
+.mini{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:6px;border:1px solid var(--acc);background:rgba(241,56,0,.12);color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;margin:4px 6px 4px 0;text-align:left;text-decoration:none;font-family:inherit;transition:background .15s}
+.mini:hover{background:var(--acc)}
+.mbtn{display:block;margin-top:8px}
+.rl2 .mini{margin-top:8px}
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:100;pointer-events:none}
 .sheet .ov{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .3s}
@@ -353,6 +361,8 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mut);fo
  <h2 class="reveal">Що це за файл і як ним користуватись</h2>
  <p class="lead reveal">Це великий довідник про дорогу з Карлстада до Гамбурга. У ньому є всі способи доїхати, ціни, дати та те, що може піти не так.</p>
  <div class="note reveal"><svg class="i"><use href="#i-info"/></svg><div><b>Файл усе рахує сам.</b> Ви обираєте дати та кількість людей, а файл автоматично показує всі варіанти, знаходить найдешевший і найкращий, і складає загальну суму. Нічого рахувати вручну не треба. Квитки поки що не куплені: їх ви купуєте самі на офіційних сайтах.</div></div>
+ <div class="note reveal"><svg class="i"><use href="#i-info"/></svg><div><b>Усе в цьому файлі натискається.</b> Кожен варіант у списку, кожна рекомендація у «Висновку» й у «Найкращих датах», кожна цифра в таблиці підсумку відкриває картку конкретного рейсу. Вгорі картки є помаранчева рамка «Купити цей квиток лише в один бік» з готовою кнопкою на сайт купівлі. Нічого шукати вручну не треба.</div></div>
+ <div class="note reveal"><svg class="i"><use href="#i-warn"/></svg><div><b>Чому сайти хочуть квиток туди-назад?</b> На деяких сайтах за замовчуванням вибрано «туди-назад», але це лише перемикач. Snälltåget: натисніть «One way». Stena Line: натисніть «Enkel». Нічний поїзд RDC, FlixBus, SJ, Eurowings і SAS продають в один бік без жодних уловок (у Eurowings лише пропустіть «Add return flight»). Усе це перевірено 13 грудня 2026 у справжніх формах бронювання. У кожній картці рейсу є підказка саме для цього сайту.</div></div>
  <h3 class="reveal" style="margin-top:26px">Блоки файлу</h3>
  <p class="lead reveal" style="margin-top:8px">Усі ці блоки є і в меню вгорі екрана (його можна гортати пальцем вбік). На них можна натискати, але поки що не треба. Спочатку просто прочитайте, що це за блоки, а потім перейдіть до кроків нижче.</p>
  <div class="how blk reveal">
@@ -371,7 +381,7 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mut);fo
  <div class="how reveal">
   <a href="#dates"><i>1</i><b>Оберіть дати</b><span>Натисніть на число виїзду й повернення. Жовта крапка біля числа означає, що в цей день є проблема. Під датами написано яка.</span></a>
   <a href="#results"><i>2</i><b>Дивіться варіанти</b><span>Натисніть вкладку: Потяг, Нічний потяг, Автобус, Літак або Пором. Нижче покажуться тільки варіанти цього виду.</span></a>
-  <a href="#results"><i>3</i><b>Відкрийте картку</b><span>Натисніть на варіант. Відкриється все: ціна, час, анімований маршрут, що вписати на сайті купівлі, плюси й мінуси.</span></a>
+  <a href="#results"><i>3</i><b>Відкрийте картку</b><span>Натисніть на варіант. Зверху буде кнопка «Купити в один бік», далі ціна, час, анімований маршрут, що вписати на сайті, плюси й мінуси.</span></a>
   <a href="#calc"><i>4</i><b>Порахуйте гроші</b><span>Калькулятор сам складе вартість туди, назад і дороги з Карлстада для всіх людей.</span></a>
   <a href="#verdict"><i>5</i><b>Прочитайте висновок</b><span>Файл сам знаходить найкращі дати й найкращий варіант. Натискайте на них, усе відкривається.</span></a>
  </div>
@@ -508,7 +518,7 @@ footer{padding:50px 0 120px;border-top:1px solid var(--line);color:var(--mut);fo
  <div class="eyebrow">Звідки дані</div>
  <h2 class="reveal">Джерела та що перевірено</h2>
  <div class="grid2">
-  <div class="card reveal"><h3>Перевірено вживу 12.12.2026</h3><ul class="pc pro"><li>Snälltåget: ціни й наявність на 16–24 грудня та 2–4 січня.</li><li>Нічний поїзд RDC: ціни на 17, 19 і 22 грудня та назад 4 січня (сидяче, кушетка, спальне).</li><li>Літаки Arlanda → Hamburg і назад: Google Flights, усі дати.</li><li>Карлстад → Стокгольм: Omio (SJ, Vy), знято 13 грудня.</li></ul></div>
+  <div class="card reveal"><h3>Перевірено вживу 12–13.12.2026</h3><ul class="pc pro"><li>13.12: форми купівлі «в один бік» (Snälltåget, RDC, Eurowings, SAS, FlixBus, SJ, Stena Line) пройдено до сторінки з даними пасажирів. Дані пасажирів і картку не вводили, нічого не куплено.</li><li>Snälltåget: ціни й наявність на 16–24 грудня та 2–4 січня.</li><li>Нічний поїзд RDC: ціни на 17, 19 і 22 грудня та назад 4 січня (сидяче, кушетка, спальне).</li><li>Літаки Arlanda → Hamburg і назад: Google Flights, усі дати.</li><li>Карлстад → Стокгольм: Omio (SJ, Vy), знято 13 грудня.</li></ul></div>
   <div class="card reveal"><h3>Не перевірено чи орієнтир</h3><ul class="pc con"><li>FlixBus на кожну дату (орієнтир за Omio, 13 грудня).</li><li>Пором Stena Line Гетеборг → Кіль (лише діапазон ≈ €124–234 із агрегаторів).</li><li>Час нічного RDC назад 4 січня (21:55 → 09:54 за seat61).</li><li>Двоквитковий маршрут через Копенгаген (ціна за Omio 13 грудня).</li></ul></div>
  </div>
  <div class="links reveal" id="srcLinks"></div>
@@ -545,7 +555,7 @@ var TRAIN={cat:'train',mode:'sn',op:'Snälltåget · денний'};
 function sn(d,dep,arr,plus,dur,ch,price,extra){var o={dir:'out',date:d,cat:'train',mode:ch?'snc':'sn',op:ch?'Snälltåget · з пересадкою':'Snälltåget · денний прямий',dep:dep,arr:arr,plus:plus,dur:dur,ch:ch,price:price,cur:'SEK'};for(var k in extra)o[k]=extra[k];return add(o)}
 /* Snälltåget Стокгольм -> Гамбург, живі дані 12.12.2026 */
 sn('2026-12-16','10:45','21:55',0,670,0,699);
-sn('2026-12-17','10:45','21:55',0,670,0,699);
+sn('2026-12-17','10:45','21:55',0,670,0,524,{note:'13.12 на сайті: 1 048 SEK за двох (≈ 524 SEK за людину), квиток можна переносити. Із правом повернення 1 196 SEK за двох. Ціни змінюються: звіряйте на сайті.'});
 sn('2026-12-18','09:05','21:32',0,747,1,2248);
 sn('2026-12-20','09:05','21:55',0,770,1,null,{soldOut:true});
 sn('2026-12-21','10:45','21:55',0,670,0,1799);
@@ -587,7 +597,7 @@ fl('out','2026-12-17','SAS','15:05','16:40',95,155);
 fl('out','2026-12-18','Eurowings','12:25','13:55',90,144);fl('out','2026-12-18','SAS','07:40','09:15',95,170);fl('out','2026-12-18','SAS','15:00','16:35',95,206);
 fl('out','2026-12-19','SAS (Braathens)','11:55','13:45',110,182);
 fl('out','2026-12-20','SAS','08:15','09:50',95,128);fl('out','2026-12-20','Eurowings','20:50','22:20',90,144);
-fl('out','2026-12-21','Eurowings','14:10','15:40',90,112);fl('out','2026-12-21','SAS','08:30','10:05',95,114);fl('out','2026-12-21','SAS','15:05','16:40',95,114);
+fl('out','2026-12-21','Eurowings','14:10','15:40',90,112);fl('out','2026-12-21','SAS','08:30','10:05',95,118);fl('out','2026-12-21','SAS','15:05','16:40',95,121);
 fl('out','2026-12-22','SAS','15:35','17:10',95,131);
 fl('out','2026-12-23','SAS','08:05','09:40',95,112);fl('out','2026-12-23','SAS','15:05','16:40',95,112);fl('out','2026-12-23','Eurowings','12:35','14:05',90,122);
 fl('ret','2027-01-02','Eurowings','18:55','20:25',90,125);
@@ -595,13 +605,13 @@ fl('ret','2027-01-03','Eurowings','18:40','20:10',90,115);fl('ret','2027-01-03',
 fl('ret','2027-01-04','Eurowings','11:55','13:25',90,95);fl('ret','2027-01-04','SAS','17:20','18:50',90,148);
 /* Орієнтири на будь-яку дату */
 OUT_DATES.forEach(function(d){
- add({dir:'out',date:d,cat:'bus',mode:'bus',op:'FlixBus · прямий',dep:'≈10:00–23:00',arr:'—',plus:0,dur:920,ch:0,price:100,cur:'EUR',approx:true,note:'Орієнтир, а не ціна на дату. FlixBus: від ≈ €82; Omio показує €90–270 залежно від рейсу; зазвичай 2–3 рейси на добу, їхати 15 год 20 хв і довше (до 18–22 год з пересадкою). На святкові дати дорожче. Точну ціну дивіться на flixbus.com.'});
+ add(d==='2026-12-21'?{dir:'out',date:d,cat:'bus',mode:'bus',op:'FlixBus · прямий (23:25)',dep:'23:25',arr:'14:45',plus:1,dur:920,ch:0,price:110,cur:'EUR',approx:true,note:'13.12 на сайті FlixBus: 23:25 → 14:45 наступного дня, прямий, $127.99 за людину (≈ €110, лишалось 2 місця). Інший рейс 09:55 з 1 пересадкою $145.98. Сайт показує долари.'}:{dir:'out',date:d,cat:'bus',mode:'bus',op:'FlixBus · прямий',dep:'≈10:00–23:00',arr:'—',plus:0,dur:920,ch:0,price:100,cur:'EUR',approx:true,note:'Орієнтир, а не ціна на дату. FlixBus: від ≈ €82; Omio показує €90–270 залежно від рейсу; зазвичай 2–3 рейси на добу, їхати 15 год 20 хв і довше (до 18–22 год з пересадкою). На святкові дати дорожче. Точну ціну дивіться на flixbus.com.'});
  add({dir:'out',date:d,cat:'train',mode:'combo',op:'Через Копенгаген (2 квитки)',dep:'—',arr:'—',plus:0,dur:690,ch:1,price:150,cur:'EUR',approx:true,note:'Стокгольм → Копенгаген від €70, Копенгаген → Гамбург €57–89. Разом ≈ €130–170.'});
  add({dir:'out',date:d,cat:'train',mode:'got',op:'Через Гетеборг',dep:'14:25',arr:'22:56',plus:0,dur:511,ch:1,price:106,cur:'EUR',approx:true,pre:25,note:'Гетеборг → Гамбург 8 год 31 хв, €106 (Google, 21 грудня). Карлстад → Гетеборг додатково (≈3 год).'});
  add({dir:'out',date:d,cat:'ferry',mode:'ferry',op:'Пором Гетеборг → Кіль + поїзд',dep:'≈17:45',arr:'≈09:15',plus:1,dur:930,ch:2,price:null,unchecked:true,cur:'EUR',pre:25,note:'Пором Гетеборг → Кіль відходить близько 17:45 (деякі джерела пишуть 18:45) і прибуває близько 09:15. За даними сайтів-агрегаторів пасажир без машини платить ≈ €124–234 за пором в один бік, каюта від ≈ €158. Точну ціну на дату не перевіряли: дивіться на stenaline.com. Далі ще поїзд Кіль → Гамбург.'});
 });
 RET_DATES.forEach(function(d){
- add({dir:'ret',date:d,cat:'bus',mode:'bus',op:'FlixBus · прямий',dep:'≈10:00–23:00',arr:'—',plus:0,dur:935,ch:0,price:110,cur:'EUR',approx:true,note:'Орієнтир. Точні ціни та час дивіться на FlixBus.'});
+ add({dir:'ret',date:d,cat:'bus',mode:'bus',op:'FlixBus · прямий',dep:'≈10:00–23:00',arr:'—',plus:0,dur:935,ch:0,price:(d==='2027-01-04'?137:110),cur:'EUR',approx:true,note:(d==='2027-01-04'?'13.12 на сайті FlixBus: 4 січня з Гамбурга від $159.98 за людину (≈ €137), 1 пересадка, 16–20 год. ':'Орієнтир. ')+'Точні ціни та час дивіться на FlixBus. Сайт показує долари.'});
  add({dir:'ret',date:d,cat:'train',mode:'combo',op:'Через Копенгаген (2 квитки)',dep:'—',arr:'—',plus:0,dur:690,ch:1,price:150,cur:'EUR',approx:true,note:'Гамбург → Копенгаген + Копенгаген → Стокгольм. Разом ≈ €130–170.'});
 });
 
@@ -612,8 +622,8 @@ var MODES={
   stops:'Стокгольм C · Södertälje · Norrköping · Linköping · Nässjö · Alvesta · Hässleholm · Eslöv · Lund · Мальме · Копенгаген Syd · Odense · Kolding · Padborg · Гамбург Hbf',
   pros:['Без пересадок: сів у Стокгольмі, вийшов у Гамбурзі','Вагон-ресторан, розетки, спокійно й безпечно','Ціна 699 SEK (≈ €64) 16–17 грудня: найвигідніший варіант'],
   cons:['Їздить лише 16–17 та 21 грудня (22–23 розпродано, 24 нема)','Виїзд о 10:45: з Карлстада краще приїхати в Стокгольм напередодні','Прибуття о 21:55: пізно ввечері'],
-  how:['Відкрийте boka.snalltaget.se і оберіть з Stockholm C до Hamburg Hbf.','Поставте «One way», дату та кількість дорослих.','Оберіть поїзд 10:45 і місця, оплати карткою.','Квиток приходить на пошту. Збережіть PDF і QR у телефон.'],
-  links:[['Купити Snälltåget','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Розклад і опис','https://www.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Огляд seat61','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-day-train.htm'],['Фото вагонів і ресторану','https://www.google.com/search?tbm=isch&q=Sn%C3%A4llt%C3%A5get+day+train+Krogen+restaurant+car']],
+  how:['Відкрийте boka.snalltaget.se і оберіть з Stockholm C до Hamburg Hbf.','Над формою натисніть «One way» (в один бік). За замовчуванням там стоїть «Return trip» (туди-назад): це найчастіша помилка. Потім дата й кількість дорослих.','Оберіть поїзд 10:45 і місця, оплати карткою.','Квиток приходить на пошту. Збережіть PDF і QR у телефон.'],
+  links:[['Купити Snälltåget (натисніть One way!)','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Розклад і опис','https://www.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Огляд seat61','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-day-train.htm'],['Фото вагонів і ресторану','https://www.google.com/search?tbm=isch&q=Sn%C3%A4llt%C3%A5get+day+train+Krogen+restaurant+car']],
   tips:['Візьміть їжу та воду з собою, але ресторан теж є.','У поїзді безкоштовного місця немає, місце резервується під час купівлі.']},
  snc:{cat:'train',icon:'train',title:'Snälltåget з пересадкою',safety:4,
   intro:'Дні, коли прямий поїзд не їздить (18–20 грудня, 3 січня), система пропонує маршрути з 1 пересадкою. Ціни різко вищі: 2 000+ SEK.',
@@ -621,7 +631,7 @@ var MODES={
   pros:['Є хоч якийсь поїзд у ці дні'],
   cons:['Дорожче за літак (≈ €200 і більше)','Пересадка, довша дорога'],
   how:['Відкрийте boka.snalltaget.se, оберіть дату, на кроці вибору відкрий деталі пересадки.'],
-  links:[['Купити Snälltåget','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm']],
+  links:[['Купити Snälltåget (натисніть One way!)','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm']],
   tips:['Порівняй із літаком: на ці дні він майже завжди швидший і дешевший.']},
  snn:{cat:'night',icon:'night',title:'Snälltåget вечірній/нічний',safety:4,
   intro:'Вечірній поїзд, відправлення 16:25 зі Стокгольма, приїзд у Гамбург о 05:05. Ціни стрибають: 16 грудня 999 SEK, а 20–21 грудня 6 000–8 000 SEK.',
@@ -629,31 +639,31 @@ var MODES={
   pros:['Ніч у поїзді замінює готель','Дешево 16 грудня (999 SEK ≈ €91)'],
   cons:['Прибуття о 05:05: рано й темно','Ціни на святкові дати захмарні'],
   how:['Відкрийте boka.snalltaget.se, оберіть вечірній поїзд, подивіться клас місця на кроці вибору.'],
-  links:[['Купити Snälltåget','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Нічний поїзд Snälltåget','https://www.snalltaget.se/en/berlin']],
+  links:[['Купити Snälltåget (натисніть One way!)','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Нічний поїзд Snälltåget','https://www.snalltaget.se/en/berlin']],
   tips:['Не їдьте нічним поїздом на сидінні без потреби: спальне чи кушетка зручніші.']},
  rdc:{cat:'night',icon:'night',title:'Нічний RDC EuroNight (Стокгольм ↔ Гамбург)',safety:4,
   intro:'Це справжній нічний поїзд зі спальними вагонами. Їде зі Стокгольма лише у вівторок, четвер і суботу, а з Гамбурга лише в понеділок, середу й п’ятницю. Три типи місць: 1) сидяче місце (найдешевше, але спати незручно); 2) кушетка: ліжко в купе на 6 людей, постіль включена; 3) спальне купе на 2 людей зі сніданком і умивальником. Є жіночі купе. 24, 25, 31 грудня та 1 січня поїзда немає. Квитки продає RDC Deutschland на nachtexpress.de.',
   stops:'Стокгольм C → Мальме/Лунд → Копенгаген → Padborg → Hamburg (прибуття вранці). Залежно від дня, поїзд приходить на Hamburg Hbf або Hamburg Altona.',
   pros:['Спиш у дорозі й не платиш за готель','Ціни (знято 12 грудня): сидяче €61–77, кушетка €127–145, спальне €170–213 за людину','Купе замикається зсередини, у вагоні чергує провідник','Прибуття вранці: ніч перетворюється на дорогу'],
   cons:['Прибуття о 05:44–06:06 (рано і ще темно)','Їздить лише в окремі дні тижня','Кушетки й спальне розпродаються: 17 грудня кушеток нема, 19 грудня спальних нема','22 грудня поїзд прибуває на Altona, а не на головний вокзал Hbf'],
-  how:['Відкрийте nachtexpress.de/en/booking.','Оберіть «From» Stockholm C, «To» Hamburg, дату та кількість людей.','Виберіть категорію: Seat, Couchette, Sleeper. Оберіть «Saver» (дешевше, без повернення) чи «Standard» (гнучкий).','Для жіночого купе вибери «Ladies compartment».','Оплатіть карткою, квиток прийде на пошту.'],
-  links:[['Купити RDC EuroNight','https://www.nachtexpress.de/en/booking'],['Розклад і маршрут','https://www.nachtexpress.de/en/timetable'],['Огляд seat61 (фото, поради)','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-sleeper-train.htm'],['Фото вагонів','https://www.google.com/search?tbm=isch&q=RDC+EuroNight+Stockholm+Hamburg+sleeper+couchette']],
+  how:['Відкрийте nachtexpress.de/en/booking.','Оберіть «From» Stockholm C, «To» Hamburg, дату та кількість людей. Зворотної дати тут немає: квиток завжди в один бік.','Виберіть категорію: Seat, Couchette, Sleeper. Оберіть «Saver» (дешевше, без повернення) чи «Standard» (гнучкий).','Для жіночого купе вибери «Ladies compartment».','Оплатіть карткою, квиток прийде на пошту.'],
+  links:[['Купити RDC EuroNight (лише в один бік)','https://www.nachtexpress.de/en/booking/'],['Розклад і маршрут','https://www.nachtexpress.de/en/timetable'],['Огляд seat61 (фото, поради)','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-sleeper-train.htm'],['Фото вагонів','https://www.google.com/search?tbm=isch&q=RDC+EuroNight+Stockholm+Hamburg+sleeper+couchette']],
   tips:['Бронювання відкривається блоками: якщо нема потрібної дати, перевірте пізніше.','Дозволено 1 велика сумка до 20 кг і маленька.','Сніданок у спальному вагоні входить у ціну.']},
  bus:{cat:'bus',icon:'bus',title:'Автобус FlixBus',safety:4,
   intro:'Прямий нічно-денний автобус Стокгольм → Гамбург близько 15 год 20 хв. Багаж: одна валіза та одна ручна кладь безкоштовно (за FlixBus). Зупинки у Стокгольмі: St Eriksplan, Liljeholmen, Järva Krog; у Гамбурзі автовокзал ZOB біля Hbf.',
   stops:'Стокгольм → Гамбург (пряма, зі зміною вузлових зупинок).',
   pros:['Недорого (від ≈ €82, на свята дорожче)','Без пересадок','Можна їхати вночі й виспатися в кріслі, якщо вдасться'],
   cons:['15+ годин у кріслі, втомлює','У свята можливі затори, затримки','Туалет у салоні обмежений, менше свободи'],
-  how:['Відкрийте FlixBus, постав Stockholm → Hamburg, дату.','Оберіть зручний час, місця за доплату.','Оплата карткою, квиток у застосунку FlixBus.'],
-  links:[['FlixBus Стокгольм → Гамбург','https://global.flixbus.com/bus-routes/bus-stockholm-hamburg'],['Порівняти автобуси на Omio','https://www.omio.com/buses/stockholm/hamburg']],
+  how:['Натисніть кнопку FlixBus: відкриється пошук на вашу дату в один бік (One Way).','Оберіть зручний час, місця за доплату.','Оплата карткою, квиток у застосунку FlixBus.'],
+  links:[['FlixBus: купити в один бік','__FB__'],['Порівняти автобуси на Omio','https://www.omio.com/buses/stockholm/hamburg']],
   tips:['Візьміть плед, воду, павербанк, беруші.','Перевірте, чи вказано точну зупинку: у Стокгольмі їх кілька.']},
  air:{cat:'air',icon:'air',title:'Літак Стокгольм (Arlanda) → Гамбург',safety:5,
   intro:'Прямі рейси Eurowings та SAS, 1 год 30–35 хв. Здебільшого 1–3 рейси на день. До аеропорту Arlanda з Карлстада їхати поїздом через Стокгольм, ще ≈ 20–40 хв від центру. З Hamburg Airport до Hbf електричка S1 ≈ 25 хв.',
   stops:'ARN → HAM (прямі). З пересадками, як KLM чи Lufthansa, дешевше, але довше: ми їх не рекомендуємо.',
   pros:['Найшвидше: 1,5 год у повітрі','Літак 21 і 23 грудня найдешевший спосіб','Ціни на всі дати відомі','Безпечно та передбачувано'],
   cons:['До аеропорту й з нього додаткові витрати','Дешевий тариф без валізи','Прибуття в аеропорт заздалегідь, контроль'],
-  how:['Відкрийте сайт Eurowings чи SAS, або Google Flights.','Оберіть Stockholm ARN → Hamburg HAM, дату, 2 пасажири.','Перевірте, чи входить багаж у тариф.','Введіть імена як у паспорті, оплати карткою.','За 24–48 год зроби онлайн-реєстрацію.'],
-  links:[['Google Flights на цю дату','__GF__'],['Eurowings','https://www.eurowings.com/en.html'],['SAS','https://www.flysas.com/en/'],['Arlanda Express','https://www.arlandaexpress.com/'],['Hamburg Airport','https://www.hamburg-airport.de/en']],
+  how:['Натисніть кнопку Eurowings чи SAS: вона відкриє пошук лише в один бік (one way) на вашу дату.','Якщо сайт пропонує «Add return flight» чи «Round trip», пропустіть: зворотний рейс не потрібен.','Перевірте, чи входить багаж у тариф.','Введіть імена як у паспорті, оплати карткою.','За 24–48 год зроби онлайн-реєстрацію.'],
+  links:[['Eurowings: купити в один бік','__EW__'],['SAS: купити в один бік','__SAS__'],['Google Flights (порівняти)','__GF__'],['Arlanda Express','https://www.arlandaexpress.com/'],['Hamburg Airport','https://www.hamburg-airport.de/en']],
   tips:['Приїжджайте в Arlanda за 2 години.','Рідини до 100 мл у прозорому пакеті.','Біля виходу в Гамбурзі шукайте знак S1.']},
  combo:{cat:'train',icon:'train',title:'Через Копенгаген двома квитками',safety:4,
   intro:'Стокгольм → Копенгаген (SJ X2000 + Öresundståg, 5 год 37 хв, від €70) і далі Копенгаген → Гамбург (DB/DSB прямий, 4 год 36–44 хв, €57–89). Разом ≈ €130–170.',
@@ -661,7 +671,7 @@ var MODES={
   pros:['Багато відправлень на добу','Гнучко: можна поїхати у будь-який час'],
   cons:['Два окремі квитки: пересадку ніхто не гарантує','Довше й дорожче за прямий поїзд'],
   how:['Купіть Стокгольм → Копенгаген на sj.se чи Omio.','Купіть Копенгаген → Гамбург на bahn.de чи dsb.dk.','Залиште між поїздами 1,5–2 години.'],
-  links:[['SJ','https://www.sj.se/en'],['Deutsche Bahn','https://www.bahn.de/en'],['Omio Стокгольм → Копенгаген','https://www.omio.com/trains/stockholm/copenhagen'],['Omio Копенгаген → Гамбург','https://www.omio.com/trains/copenhagen/hamburg']],
+  links:[['SJ (One-way за замовчуванням)','https://www.sj.se/en/search-journey'],['Deutsche Bahn','https://www.bahn.de/en'],['Omio Стокгольм → Копенгаген','https://www.omio.com/trains/stockholm/copenhagen'],['Omio Копенгаген → Гамбург','https://www.omio.com/trains/copenhagen/hamburg']],
   tips:['Залиште буфер на пересадку.']},
  got:{cat:'train',icon:'train',title:'Через Гетеборг (без Стокгольма)',safety:4,
   intro:'Карлстад → Гетеборг (≈3 год) і далі поїздом Гетеборг → Гамбург 8 год 31 хв за €106 (Google, 21 грудня, відправлення 14:25, прибуття 22:56, 1 пересадка).',
@@ -676,8 +686,8 @@ var MODES={
   stops:'Карлстад → Гетеборг (поїзд) → пором → Кіль → Гамбург (поїзд).',
   pros:['Це круїзна подорож: каюта, їдальня','Прибуття вранці без нічного поїзда'],
   cons:['Усього ≈ 24 години від дверей до дверей','Каюта дорога, ціну не знімав','Зимове Балтійське море, може хитати'],
-  how:['Відкрийте stenaline.com, оберіть Gothenburg → Kiel, дату, каюту.','Купіть поїзд Кіль → Гамбург на bahn.de.'],
-  links:[['Stena Line','https://www.stenaline.com/'],['Пороми Гетеборг–Кіль на Omio','https://omio.com/ferries/gothenburg/kiel-k9rwi']],
+  how:['Відкрийте stenaline.se/en, натисніть «Enkel» (в один бік; за замовчуванням стоїть Returresa), маршрут Göteborg → Kiel, дата, каюта.','Купіть поїзд Кіль → Гамбург на bahn.de.'],
+  links:[['Stena Line (Enkel = в один бік)','https://www.stenaline.se/en/'],['Пороми Гетеборг–Кіль на Omio','https://omio.com/ferries/gothenburg/kiel-k9rwi']],
   tips:['Маршрут для тих, хто любить пороми. Для свят швидше літак чи поїзд.']}
 };
 var CATNAME={all:'Усі види',train:'Потяг (удень)',night:'Нічний потяг',bus:'Автобус',air:'Літак',ferry:'Пором'};
@@ -697,6 +707,54 @@ function score(o){var e=eur(o);if(e==null)return Infinity;var f=(o.cat==='night'
 function byPrice(a,b){var x=eur(a),y=eur(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return x-y}
 function cur(dir){return dir==='out'?S.out:S.ret}
 function gf(o){var a=o.dir==='out'?['ARN','HAM']:['HAM','ARN'];return'https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from '+a[0]+' to '+a[1]+' on '+o.date+' one way')+'&curr=EUR'}
+var FBID={Stockholm:'40dfdbe7-8646-11e6-9066-549f350fcb0c',Hamburg:'40d91e53-8646-11e6-9066-549f350fcb0c'};
+function dd(o){return o?o.date:S.out}
+function dr(o){return o?o.dir:'out'}
+function ewU(o){var out=dr(o)==='out';return'https://www.eurowings.com/en/booking/flights/flight-search.html?origin='+(out?'ARN':'HAM')+'&destination='+(out?'HAM':'ARN')+'&fromdate='+dd(o)+'&triptype=oneway&adults='+S.pax+'&children=0&infants=0&lng=en-GB#/shopping/select'}
+function sasU(o){var out=dr(o)==='out';return'https://www.flysas.com/en/book/flights/?search=OW_'+(out?'ARN-HAM':'HAM-ARN')+'-'+dd(o).replace(/-/g,'')+'-_-_-_-_-_&view=upsell&bookingFlow=revenue&adt='+S.pax+'&ch=0&inf=0&lang=en&sortBy=rec'}
+function fbU(o){var out=dr(o)==='out',q=dd(o).split('-');return'https://shop.flixbus.com/search?departureCity='+(out?FBID.Stockholm:FBID.Hamburg)+'&arrivalCity='+(out?FBID.Hamburg:FBID.Stockholm)+'&route='+(out?'Stockholm-Hamburg':'Hamburg-Stockholm')+'&rideDate='+q[2]+'.'+q[1]+'.'+q[0]+'&adult='+S.pax+'&_locale=en_US&departureCountryCode='+(out?'SE':'DE')+'&arrivalCountryCode='+(out?'DE':'SE')}
+var SNU='https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm',RDU='https://www.nachtexpress.de/en/booking/',SJU='https://www.sj.se/en/search-journey',STU='https://www.stenaline.se/en/',DBU='https://www.bahn.de/en';
+function buyData(o){
+ var m=o.mode,c=o.cat,out=o.dir==='out',L=[],W=[],fr=out?'Stockholm C':'Hamburg Hbf',to=out?'Hamburg Hbf':'Stockholm C',ppl=S.pax+' '+(S.pax>1?'дорослих':'дорослий');
+ if(c==='air'){
+  var ew=o.air.indexOf('Eurowings')===0;
+  if(ew){L.push(['Купити в Eurowings (в один бік)',ewU(o)]);L.push(['Цей день у SAS',sasU(o)])}else{L.push(['Купити в SAS (в один бік)',sasU(o)]);L.push(['Цей день у Eurowings',ewU(o)])}
+  L.push(['Порівняти на Google Flights',gf(o)]);
+  W.push('Кнопка відкриває пошук лише в один бік (one way) на '+fmtD(o.date)+' і на '+ppl+'. Зворотний рейс купувати не треба.');
+  W.push('Eurowings: після вибору рейсу може бути «Add return flight» (додати зворотний). Це необов’язково, пропустіть.');
+  W.push('SAS: форма відкривається вже з «One way», маршрутом і датою. Іноді зверху червоний напис «something went wrong» і стоїть 1 adult: перевірте кількість людей і просто натисніть SEARCH.');
+  W.push('Перевірено 13 грудня: в обох авіакомпаній вибір «в один бік» працює, зворотний квиток не вимагається.');
+ }else if(c==='bus'){
+  L.push(['Купити FlixBus (в один бік)',fbU(o)]);
+  W.push('Кнопка відкриває рейси на '+fmtD(o.date)+' на '+ppl+'. «One Way» там стоїть за замовчуванням, зворотний квиток не потрібен.');
+  W.push('Ціни на сайті показані в доларах (USD), а не в євро. Перевірено 13 грудня: 21 грудня прямий рейс 23:25 → 14:45 наступного дня коштує $127.99 за людину.');
+ }else if(m==='rdc'){
+  L.push(['Купити RDC EuroNight (в один бік)',RDU]);
+  W.push('У формі RDC немає зворотної дати: вона продає лише «Single journey» (в один бік). Перевірено 13 грудня.');
+  W.push('На сайті впишіть: '+fr.replace(' Hbf','')+' → '+to.replace(' Hbf','')+', дату '+fmtD(o.date)+', '+S.pax+' осіб. Потім на кроці 2 оберіть вкладку Seat, Couchette або Sleeper. Усі потрібні рядки є нижче з кнопкою «Копіювати».');
+  W.push('Прямого посилання на дату сайт не дає, тому форму треба заповнити самим (це 30 секунд).');
+ }else if(m==='sn'||m==='snc'||m==='snn'){
+  L.push(['Купити Snälltåget (в один бік)',SNU]);
+  W.push('Головне: у формі за замовчуванням вибрано «Return trip» (туди-назад). Натисніть «One way» над формою, і зворотний квиток не купуватиметься.');
+  W.push('Впишіть: '+fr+' → '+to+', дату '+fmtD(o.date)+', '+ppl+' (Adults). Усі рядки нижче можна скопіювати кнопкою.');
+  W.push('Перевірено 13 грудня: з «One way» сайт показує поїзд і веде далі до сторінки пасажирів без жодного зворотного квитка. Прямого посилання на дату сайт не дає.');
+ }else if(m==='ferry'){
+  L.push(['Stena Line: пором (Enkel = в один бік)',STU]);L.push(['Поїзд Кіль → Гамбург (bahn.de)',DBU]);
+  W.push('На головній сторінці Stena Line за замовчуванням стоїть «Returresa» (туди-назад). Натисніть «Enkel» (в один бік). Маршрут Göteborg → Kiel там уже обраний, лишається дата.');
+  W.push('Перевірено 13 грудня: «Enkel» вибирається, зворотна дата тоді не потрібна. Ціну на дату не знімали.');
+ }else{
+  L.push(['SJ: потяг в один бік',SJU]);L.push(['Deutsche Bahn (bahn.de)',DBU]);
+  W.push('Це кілька окремих квитків. Кожен купуйте «в один бік»: на sj.se «One-way» стоїть за замовчуванням (перевірено 13 грудня).');
+ }
+ if(c==='air'||c==='bus'||m==='rdc'||m==='sn'||m==='snc'||m==='snn'){
+  L.push([out?'Карлстад → Стокгольм: SJ (в один бік)':'Стокгольм → Карлстад: SJ (в один бік)',SJU]);
+  W.push('Дорога Карлстад ↔ Стокгольм купується окремо на sj.se. «One-way» там стоїть за замовчуванням: впишіть '+(out?'Karlstad C → Stockholm Central':'Stockholm Central → Karlstad C')+'. Дату й час підберіть так, щоб лишався запас перед основним рейсом.');
+ }
+ return{L:L,W:W}}
+function buyNow(o){var d=buyData(o);
+ return'<div class="bn"><h4>Купити цей квиток лише в один бік</h4><p class="small muted">Кнопки ведуть прямо на сайт купівлі. Картку й дані пасажирів вводите тільки ви на офіційному сайті.</p><div class="links">'+d.L.map(function(l,i){return'<a class="btn'+(i?' ghost':'')+'" target="_blank" rel="noopener" href="'+l[1]+'">'+esc(l[0])+' '+ic('ext')+'</a>'}).join('')+'</div><ul>'+d.W.map(function(w){return'<li>'+w+'</li>'}).join('')+'</ul></div>'}
+function pickO(dir,d,f){return list(dir,d).filter(function(o){return f(o)}).sort(byPrice)[0]}
+function legBtns(o){if(!o)return'';var u=buyData(o).L[0][1];return'<button class="mini" data-id="'+o.id+'">Відкрити цей рейс</button><a class="mini" target="_blank" rel="noopener" href="'+u+'">Купити ↗</a>'}
 function ic(n){return'<svg class="i"><use href="#i-'+n+'"/></svg>'}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function tstr(o){if(o.arr==='—')return o.dep==='—'?'час за розкладом':'відправлення '+o.dep;return o.dep+' → '+o.arr+(o.plus?' (+1 день)':'')}
@@ -708,7 +766,7 @@ var DAYNOTE={
  '2026-12-18':'Прямого поїзда немає. Snälltåget цього дня їде тільки з пересадкою за 2 248 SEK (≈ €204). Літак дешевший і швидший. Нічного поїзда RDC цього дня немає.',
  '2026-12-19':'Прямого денного поїзда немає. Єдиний поїзд Snälltåget відправляється о 23:35 з пересадкою і їде 22 години. Реальні варіанти: літак або нічний поїзд RDC о 15:00 (кушетка €144, спальне розпродане).',
  '2026-12-20':'Поїзд Snälltåget з пересадкою розпроданий, вечірній коштує 6 248 SEK (≈ €568). Нічного поїзда RDC цього дня немає. Реально тільки літак або автобус.',
- '2026-12-21':'Прямий поїзд є, але коштує 1 799 SEK (≈ €164): дорожче за літак (€112–114). Нічного поїзда RDC цього дня немає.',
+ '2026-12-21':'Прямий поїзд є, але коштує 1 799 SEK (≈ €164): дорожче за літак (€112–121). Нічного поїзда RDC цього дня немає.',
  '2026-12-22':'Прямий поїзд Snälltåget розпроданий. Залишаються літак, нічний поїзд RDC (16:34, прибуває на Hamburg Altona) і автобус.',
  '2026-12-23':'Прямий поїзд Snälltåget розпроданий, нічного поїзда RDC цього дня немає. Залишаються літак і автобус.',
  '2027-01-02':'Snälltåget цього дня з Гамбурга не їздить, нічний RDC теж (він їздить з Гамбурга лише пн, ср, пт). Залишаються літак (Eurowings €125) і автобус.',
@@ -823,7 +881,7 @@ function renderBlocks(){
    h+='<details'+(k===b.modes[0]?' open':'')+'><summary>'+esc(m.title)+'</summary><div class="bd"><p>'+m.intro+'</p><p class="small muted">'+esc(m.stops)+'</p><div class="grid2" style="margin-top:12px"><div><b>Плюси</b><ul class="pc pro">'+m.pros.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div><div><b>Мінуси</b><ul class="pc con">'+m.cons.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div></div><p style="margin-top:12px"><b>Безпека (наша оцінка, не офіційна)</b></p>'+meter(m.safety)+'<p style="margin-top:12px"><b>Як купити</b></p><ol>'+m.how.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><p style="margin-top:12px"><b>Поради</b></p><ul>'+m.tips.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div class="links">'+linksHTML(m,null)+'</div></div></details>'});
   h+='<h3 style="margin-top:22px;font-size:18px">'+b.h+': усі дати та ціни</h3>'+matrixFor(b.cat,b.h)+'</article>'});
  $('#modeBlocks').innerHTML=h}
-function linksHTML(m,o){return m.links.map(function(l,i){var u=l[1]==='__GF__'?(o?gf(o):'https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from ARN to HAM on 2026-12-21 one way')+'&curr=EUR'):l[1];return'<a class="btn'+(i?' ghost':'')+'" target="_blank" rel="noopener" href="'+u+'">'+esc(l[0])+' '+ic('ext')+'</a>'}).join('')}
+function linksHTML(m,o){return m.links.map(function(l,i){var u=l[1];if(u==='__GF__')u=o?gf(o):'https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from ARN to HAM on '+S.out+' one way')+'&curr=EUR';else if(u==='__EW__')u=ewU(o);else if(u==='__SAS__')u=sasU(o);else if(u==='__FB__')u=fbU(o);return'<a class="btn'+(i?' ghost':'')+'" target="_blank" rel="noopener" href="'+u+'">'+esc(l[0])+' '+ic('ext')+'</a>'}).join('')}
 
 /* ---------- SHEET ---------- */
 function pre(o){return o.pre!=null?o.pre:S.pre}
@@ -834,7 +892,7 @@ function openSheet(id){
  h+='<div style="margin:16px 0">'+(e!=null?'<div class="big">'+money(e,o.approx)+'</div><div class="small muted">'+(o.cur==='SEK'?Math.round(o.price).toLocaleString('uk')+' SEK за 1 особу · ':'')+'за '+S.pax+' '+(S.pax>1?'осіб':'особу')+' ≈ <b style="color:#fff">'+money(e*S.pax,o.approx)+'</b>'+(o.seatNote?'<br>'+o.seatNote:'')+'</div>':'<div class="big" style="font-size:28px">'+(o.soldOut?'Розпродано':'Ціни нема')+'</div>')+'</div>';
  h+='<div class="facts"><div class="fact"><span>Відправлення</span><b>'+(o.dep)+'</b></div><div class="fact"><span>Прибуття</span><b>'+o.arr+(o.plus?' <small>(+1 день)</small>':'')+'</b></div><div class="fact"><span>У дорозі</span><b>'+hm(o.dur)+'</b></div><div class="fact"><span>Пересадки</span><b>'+(o.ch?o.ch:'немає')+'</b></div></div>';
  if(o.note)h+='<div class="note"><svg class="i"><use href="#i-info"/></svg><div>'+esc(o.note)+'</div></div>';
- h+='<p style="margin-top:16px">'+m.intro+'</p><p class="small muted">'+esc(m.stops)+'</p>';
+ h+=buyNow(o);h+='<p style="margin-top:16px">'+m.intro+'</p><p class="small muted">'+esc(m.stops)+'</p>';
  h+=routeHTML(o)+buyBox(o);
  h+='<div class="grid2" style="margin-top:12px"><div><b>Плюси</b><ul class="pc pro">'+m.pros.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div><div><b>Мінуси</b><ul class="pc con">'+m.cons.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div></div>';
  h+='<p style="margin-top:14px"><b>Безпека (наша оцінка, не офіційна)</b></p>'+meter(m.safety);
@@ -980,14 +1038,14 @@ function findO(dir,d,f){return list(dir,d).filter(function(o){return valid(o)&&!
 function renderReco(){
  var P=[
   {t:'Найдешевша поїздка',s:'Виїзд 17 грудня прямим денним поїздом без пересадок: це найдешевший спосіб доїхати. Назад літаком 4 січня: це найдешевше повернення.',o:findO('out','2026-12-17',function(o){return o.mode==='sn'}),r:findO('ret','2027-01-04',function(o){return o.cat==='air'})},
-  {t:'Якщо виїжджати після 20 грудня',s:'21 грудня — найдешевший з пізніх днів: літак коштує €112–114, а прямий поїзд уже дорогий. Назад літаком 3 січня: на день раніше, ніж 4-го, і лише трохи дорожче.',o:findO('out','2026-12-21',function(o){return o.cat==='air'}),r:findO('ret','2027-01-03',function(o){return o.cat==='air'})},
+  {t:'Якщо виїжджати після 20 грудня',s:'21 грудня — найдешевший з пізніх днів: літак коштує €112–121, а прямий поїзд уже дорогий. Назад літаком 3 січня: на день раніше, ніж 4-го, і лише трохи дорожче.',o:findO('out','2026-12-21',function(o){return o.cat==='air'}),r:findO('ret','2027-01-03',function(o){return o.cat==='air'})},
   {t:'Щоб виспатись у дорозі',s:'22 грудня нічний поїзд: кушетка (спальне місце в купе на 6 людей), приїзд уранці, готель не потрібен. Це єдиний недорогий нічний варіант на ваші дати. Назад літаком 4 січня.',o:findO('out','2026-12-22',function(o){return o.mode==='rdc'&&o.op.indexOf('кушетка')>-1}),r:findO('ret','2027-01-04',function(o){return o.cat==='air'})}
  ];
  var chk=$('#incPre')&&$('#incPre').checked;
  var h='<div class="reco">'+P.map(function(p,i){
   if(!p.o||!p.r)return'';
   var eo=eur(p.o),er=eur(p.r),per=eo+er+(chk?2*S.pre:0),all=per*S.pax;
-  return'<div class="rc'+(i===0?' best':'')+'"><div class="rk">'+(i===0?'Найвигідніше':'Варіант '+(i+1))+'</div><h4>'+p.t+'</h4><p>'+p.s+'</p><div class="rl2"><div><span>Туди · '+wd(p.o.date)+' '+dlab(p.o.date)+'</span><b>'+esc(p.o.op)+'</b><small>'+tstr(p.o)+' · '+money(eo)+' за людину</small></div><div><span>Назад · '+wd(p.r.date)+' '+dlab(p.r.date)+'</span><b>'+esc(p.r.op)+'</b><small>'+tstr(p.r)+' · '+money(er)+' за людину</small></div></div><div class="rtot"><b>≈ '+money(all)+'</b><span> за '+S.pax+' '+(S.pax>1?'осіб':'особу')+' в обидва боки'+(chk?' з дорогою Карлстад ↔ Стокгольм':'')+'</span></div><button class="btn" data-plan="'+p.o.id+','+p.r.id+'">Підставити в калькулятор</button></div>'}).join('')+'</div>';
+  return'<div class="rc'+(i===0?' best':'')+'"><div class="rk">'+(i===0?'Найвигідніше':'Варіант '+(i+1))+'</div><h4>'+p.t+'</h4><p>'+p.s+'</p><div class="rl2"><div><span>Туди · '+wd(p.o.date)+' '+dlab(p.o.date)+'</span><b>'+esc(p.o.op)+'</b><small>'+tstr(p.o)+' · '+money(eo)+' за людину</small>'+legBtns(p.o)+'</div><div><span>Назад · '+wd(p.r.date)+' '+dlab(p.r.date)+'</span><b>'+esc(p.r.op)+'</b><small>'+tstr(p.r)+' · '+money(er)+' за людину</small>'+legBtns(p.r)+'</div></div><div class="rtot"><b>≈ '+money(all)+'</b><span> за '+S.pax+' '+(S.pax>1?'осіб':'особу')+' в обидва боки'+(chk?' з дорогою Карлстад ↔ Стокгольм':'')+'</span></div><button class="btn" data-plan="'+p.o.id+','+p.r.id+'">Підставити в калькулятор</button></div>'}).join('')+'</div>';
  h+='<div class="note" style="margin-top:14px"><svg class="i"><use href="#i-warn"/></svg><div><b>Дати, яких краще уникати.</b> 18, 19 і 20 грудня: прямого поїзда немає, літаки коштують €128–182, а поїзд з пересадкою від €204 до €568. 23 грудня: прямий поїзд розпроданий, і це вже майже свята, тому місць лишається мало. 2 січня назад: є тільки літак (€125) і автобус.</div></div>';
  $('#vReco').innerHTML=h}
 function renderVerdict(){
@@ -999,14 +1057,16 @@ function renderVerdict(){
  $('#vDyn').innerHTML=h}
 function renderSummary(){
  var h='<tr><th>Дата виїзду</th><th>Поїзд</th><th>Нічний</th><th>Літак</th><th>Що брати</th></tr>';
- var rec={'2026-12-16':'Прямий поїзд Snälltåget (699 SEK): найкращий варіант.','2026-12-17':'Прямий поїзд (699 SEK) або нічний RDC з 17-го (прибуття 18-го о 05:44).','2026-12-18':'Літак Eurowings 12:25 за €144. Поїзд з пересадкою 2 248 SEK не вартий.','2026-12-19':'Нічний поїзд RDC 15:00: сидяче €77, кушетка €145 (спальне розпродане). Літак €182 дорожчий. Найкращий: нічний поїзд.','2026-12-20':'Літак €128 (08:15) чи €144 (20:50).','2026-12-21':'Літак €112–114. Прямий поїзд 1 799 SEK дорожчий.','2026-12-22':'Літак €131. Нічний поїзд RDC 16:34: сидяче €68, кушетка €128, спальне €170. Прямий поїзд розпроданий.','2026-12-23':'Літак €112–122. Поїзд розпродано.'};
- OUT_DATES.forEach(function(d){var L=list('out',d);function best(c){var v=L.filter(function(o){return o.cat===c&&valid(o)&&!o.approx&&!o.pricey}).sort(byPrice)[0];return v?money(eur(v))+' · '+v.dep:'—'}
+ var rec={'2026-12-16':'Прямий поїзд Snälltåget (699 SEK): найкращий варіант.','2026-12-17':'Прямий поїзд (699 SEK) або нічний RDC з 17-го (прибуття 18-го о 05:44).','2026-12-18':'Літак Eurowings 12:25 за €144. Поїзд з пересадкою 2 248 SEK не вартий.','2026-12-19':'Нічний поїзд RDC 15:00: сидяче €77, кушетка €145 (спальне розпродане). Літак €182 дорожчий. Найкращий: нічний поїзд.','2026-12-20':'Літак €128 (08:15) чи €144 (20:50).','2026-12-21':'Літак €112–121. Прямий поїзд 1 799 SEK дорожчий.','2026-12-22':'Літак €131. Нічний поїзд RDC 16:34: сидяче €68, кушетка €128, спальне €170. Прямий поїзд розпроданий.','2026-12-23':'Літак €112–122. Поїзд розпродано.'};
+ var air=function(o){return o.cat==='air'},RPO={'2026-12-16':function(o){return o.mode==='sn'},'2026-12-17':function(o){return o.mode==='sn'},'2026-12-18':air,'2026-12-19':function(o){return o.mode==='rdc'&&o.op.indexOf('сидяче')>-1},'2026-12-20':air,'2026-12-21':air,'2026-12-22':air,'2026-12-23':air,'2027-01-02':air,'2027-01-03':air,'2027-01-04':air};
+ function rbtn(dir,d){var o=findO(dir,d,RPO[d]);return o?'<br><button class="mini" data-id="'+o.id+'">'+esc(o.op)+' · '+o.dep+' · '+money(eur(o))+' →</button>':''}
+ OUT_DATES.forEach(function(d){var L=list('out',d);function best(c){var v=L.filter(function(o){return o.cat===c&&valid(o)&&!o.approx&&!o.pricey}).sort(byPrice)[0];return v?'<button class="mini" data-id="'+v.id+'">'+money(eur(v))+' · '+v.dep+'</button>':'—'}
   var tr=L.filter(function(o){return o.mode==='sn'||o.mode==='snc'}).filter(function(o){return o.soldOut}).length&&!L.some(function(o){return o.mode==='sn'&&valid(o)})?'<span class="tag r">розпродано</span>':best('train');
-  h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+tr+'</td><td>'+best('night')+'</td><td>'+best('air')+'</td><td>'+rec[d]+'</td></tr>'});
+  h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+tr+'</td><td>'+best('night')+'</td><td>'+best('air')+'</td><td>'+rec[d]+rbtn('out',d)+'</td></tr>'});
  h+='<tr><th colspan="5" style="padding-top:20px">Назад</th></tr>';
  var rr={'2027-01-02':'Тільки літак: Eurowings 18:55 за €125. Поїзда Snälltåget нема.','2027-01-03':'Літак Eurowings 18:40 за €115 або SAS 10:30 за €149. Поїзд з пересадкою 1 998 SEK не варто.','2027-01-04':'Літак Eurowings 11:55 за €95 (найдешевше). Нічний поїзд RDC: сидяче €77, спальне €255. Прямий поїзд Snälltåget 1 499 SEK (≈ €136).'};
- RET_DATES.forEach(function(d){var L=list('ret',d);function best(c){var v=L.filter(function(o){return o.cat===c&&valid(o)&&!o.approx&&!o.pricey}).sort(byPrice)[0];return v?money(eur(v))+' · '+v.dep:'—'}
-  h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+best('train')+'</td><td>'+best('night')+'</td><td>'+best('air')+'</td><td>'+rr[d]+'</td></tr>'});
+ RET_DATES.forEach(function(d){var L=list('ret',d);function best(c){var v=L.filter(function(o){return o.cat===c&&valid(o)&&!o.approx&&!o.pricey}).sort(byPrice)[0];return v?'<button class="mini" data-id="'+v.id+'">'+money(eur(v))+' · '+v.dep+'</button>':'—'}
+  h+='<tr><td><b>'+dlab(d)+'</b> <span class="muted">'+wd(d)+'</span></td><td>'+best('train')+'</td><td>'+best('night')+'</td><td>'+best('air')+'</td><td>'+rr[d]+rbtn('ret',d)+'</td></tr>'});
  $('#sumTbl').innerHTML=h}
 function renderStatic(){
  var V=[['Потяг','Найкращий вибір 16–17 грудня: Snälltåget напряму, 699 SEK (≈ €64), 11 год 10 хв, без пересадок. 21 грудня 1 799 SEK (≈ €164) уже дорожче літака. 22–23 грудня розпродано. Назад 4 січня прямий поїзд 1 499 SEK (≈ €136).','Безпечність 5/5'],
@@ -1015,12 +1075,19 @@ function renderStatic(){
  ['Літак','Найдешевше й найшвидше на більшість дат, особливо 18–23 грудня та назад: €95–€182. Прямі рейси Eurowings і SAS, 1 год 30 хв. Додайте дорогу до аеропорту та багаж.','Безпечність 5/5'],
  ['Пором','Гетеборг → Кіль → Гамбург: ≈ 24 години й дорожче. Тільки якщо подорож — мета сама по собі.','Безпечність 4/5'],
  ['Загальний висновок','Якщо виїжджають 16–17 грудня: прямий поїзд Snälltåget. Якщо 18–23 грудня: літак із Arlanda (€112–182). Назад 3–4 січня: літак (€95–115). Це найкращий баланс ціни, часу й безпеки. Нічний RDC — приємна альтернатива, якщо потрібно виїхати 17 грудня ввечері.','']];
- $('#vStatic').innerHTML=V.map(function(v){return'<div class="vrow reveal"><div><h3>'+v[0]+'</h3><div class="sc">'+v[2]+'</div></div><p>'+v[1]+'</p></div>'}).join('')}
+ var airC=function(o){return o.cat==='air'&&valid(o)},seat=function(o){return o.mode==='rdc'&&o.op.indexOf('сидяче')>-1},couch=function(o){return o.mode==='rdc'&&o.op.indexOf('кушетка')>-1},snd=function(o){return o.mode==='sn'};
+ var VB={'Потяг':[['Поїзд 16 грудня','out','2026-12-16',snd],['Поїзд 17 грудня','out','2026-12-17',snd],['Поїзд 21 грудня','out','2026-12-21',snd],['Поїзд назад 4 січня','ret','2027-01-04',snd]],
+ 'Нічний поїзд':[['RDC 17 грудня, сидяче','out','2026-12-17',seat],['RDC 19 грудня, кушетка','out','2026-12-19',couch],['RDC 22 грудня, кушетка','out','2026-12-22',couch],['RDC назад 4 січня, сидяче','ret','2027-01-04',seat]],
+ 'Автобус':[['FlixBus 21 грудня','out','2026-12-21',function(o){return o.mode==='bus'}]],
+ 'Літак':[['Літак 18 грудня','out','2026-12-18',airC],['Літак 21 грудня','out','2026-12-21',airC],['Літак 23 грудня','out','2026-12-23',airC],['Літак назад 3 січня','ret','2027-01-03',airC],['Літак назад 4 січня','ret','2027-01-04',airC]],
+ 'Пором':[['Пором і поїзд (21 грудня)','out','2026-12-21',function(o){return o.mode==='ferry'}]],
+ 'Загальний висновок':[['Поїзд 16 грудня','out','2026-12-16',snd],['Літак 21 грудня','out','2026-12-21',airC],['Літак назад 3 січня','ret','2027-01-03',airC],['Літак назад 4 січня','ret','2027-01-04',airC],['Нічний RDC 17 грудня','out','2026-12-17',seat]]};
+ $('#vStatic').innerHTML=V.map(function(v){var bt=(VB[v[0]]||[]).map(function(x){var o=pickO(x[1],x[2],x[3]);return o?'<button class="mini" data-id="'+o.id+'">'+x[0]+(eur(o)!=null?' · '+money(eur(o),o.approx):'')+' →</button>':''}).join('');return'<div class="vrow reveal"><div><h3>'+v[0]+'</h3><div class="sc">'+v[2]+'</div></div><p>'+v[1]+(bt?'<span class="mbtn">'+bt+'</span>':'')+'</p></div>'}).join('')}
 function renderSafe(){
  var V=[['Потяг','5','Людні вагони, провідники, камери на вокзалах. Проблем із безпекою вдень майже не буває.'],['Нічний поїзд','4','Купе замикається зсередини, провідник у вагоні всю ніч. Є жіночі купе. Сидіти вночі в звичайному сидінні мандрівники не радять.'],['Автобус','4','Багато пасажирів, водії, зупинки в містах. Уночі менше обслуги, тримайте речі при собі.'],['Літак','5','Контроль безпеки, перевірка документів, люди скрізь. Це безпечніше за все інше.'],['Пором','4','Екіпаж, каюти, що замикаються. Складність лише в хитавиці та довжині шляху.']];
  $('#safeBlock').innerHTML=V.map(function(v){return'<div class="vrow reveal"><div><h3>'+v[0]+'</h3>'+meter(+v[1])+'</div><p>'+v[2]+'</p></div>'}).join('')}
 function renderSrc(){
- var L=[['Snälltåget (бронювання)','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Snälltåget (розклад)','https://www.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['RDC EuroNight (бронювання)','https://www.nachtexpress.de/en/booking'],['seat61 нічний поїзд','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-sleeper-train.htm'],['seat61 денний поїзд','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-day-train.htm'],['Google Flights ARN → HAM','https://www.google.com/travel/flights?q=Flights%20from%20ARN%20to%20HAM%20one%20way&curr=EUR'],['Eurowings','https://www.eurowings.com/en.html'],['SAS','https://www.flysas.com/en/'],['FlixBus','https://global.flixbus.com/bus-routes/bus-stockholm-hamburg'],['SJ (Швеція)','https://www.sj.se/en'],['Deutsche Bahn / DB Navigator','https://www.bahn.de/en'],['Omio Карлстад → Стокгольм','https://www.omio.com/trains/karlstad/stockholm'],['Arlanda Express','https://www.arlandaexpress.com/'],['Hamburg Airport','https://www.hamburg-airport.de/en'],['Stena Line','https://www.stenaline.com/']];
+ var L=[['Snälltåget (бронювання)','https://boka.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['Snälltåget (розклад)','https://www.snalltaget.se/en/day-train-hamburg-copenhagen-stockholm'],['RDC EuroNight (бронювання)','https://www.nachtexpress.de/en/booking'],['seat61 нічний поїзд','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-sleeper-train.htm'],['seat61 денний поїзд','https://www.seat61.com/trains-and-routes/hamburg-to-stockholm-by-day-train.htm'],['Google Flights ARN → HAM','https://www.google.com/travel/flights?q=Flights%20from%20ARN%20to%20HAM%20one%20way&curr=EUR'],['Eurowings','https://www.eurowings.com/en.html'],['SAS','https://www.flysas.com/en/'],['FlixBus','https://global.flixbus.com/bus-routes/bus-stockholm-hamburg'],['SJ (Швеція)','https://www.sj.se/en'],['Deutsche Bahn / DB Navigator','https://www.bahn.de/en'],['Omio Карлстад → Стокгольм','https://www.omio.com/trains/karlstad/stockholm'],['Arlanda Express','https://www.arlandaexpress.com/'],['Hamburg Airport','https://www.hamburg-airport.de/en'],['Stena Line (Enkel = в один бік)','https://www.stenaline.se/en/']];
  $('#srcLinks').innerHTML=L.map(function(l){return'<a class="btn ghost" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+' '+ic('ext')+'</a>'}).join('')}
 function heroStats(){
  var tr=OPTS.filter(function(o){return o.mode==='sn'&&valid(o)}).sort(byPrice)[0];var ai=OPTS.filter(function(o){return o.cat==='air'&&valid(o)}).sort(byPrice)[0];
