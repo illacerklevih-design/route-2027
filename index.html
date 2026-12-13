@@ -572,7 +572,7 @@ add({dir:'out',date:'2026-12-19',cat:'train',mode:'snc',op:'Snälltåget · з �
 add({dir:'out',date:'2026-12-20',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'23:40',arr:'21:55',plus:1,dur:1335,ch:1,price:1398,cur:'SEK',bad:true,note:'22 години в дорозі, не варіант.'});
 add({dir:'out',date:'2026-12-21',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'23:40',arr:'21:55',plus:1,dur:1335,ch:1,price:1398,cur:'SEK',bad:true,note:'22 години в дорозі, не варіант.'});
 /* Snälltåget назад */
-add({dir:'ret',date:'2027-01-03',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'09:05',arr:'22:17',plus:0,dur:792,ch:1,price:1998,cur:'SEK'});
+add({dir:'ret',date:'2027-01-03',cat:'train',mode:'snc',op:'Snälltåget · з пересадкою',dep:'09:05',arr:'22:17',plus:0,dur:792,ch:1,price:1998,cur:'SEK',note:'Пересадка в Мальме (Malmö C). 13.12 на сайті Snälltåget: 09:05 Hamburg Hbf → 16:15 Malmö C (нічний поїзд 304, 7 год 10 хв), пересадка 1 год 03 хв, 17:18 Malmö C → 22:17 Stockholm C (поїзд 3942, 4 год 59 хв). Квиток один на весь шлях.'});
 add({dir:'ret',date:'2027-01-04',cat:'train',mode:'sn',op:'Snälltåget · денний прямий',dep:'09:48',arr:'21:17',plus:0,dur:689,ch:0,price:1499,cur:'SEK'});
 add({dir:'ret',date:'2027-01-04',cat:'night',mode:'snn',op:'Snälltåget · нічний (1 пересадка)',dep:'23:59',arr:'13:17',plus:1,dur:798,ch:1,price:1398,cur:'SEK'});
 add({dir:'ret',date:'2027-01-04',cat:'night',mode:'snn',op:'Snälltåget · нічний прямий',dep:'23:59',arr:'13:17',plus:1,dur:798,ch:0,price:5999,cur:'SEK',pricey:true});
@@ -627,7 +627,7 @@ var MODES={
   tips:['Візьміть їжу та воду з собою, але ресторан теж є.','У поїзді безкоштовного місця немає, місце резервується під час купівлі.']},
  snc:{cat:'train',icon:'train',title:'Snälltåget з пересадкою',safety:4,
   intro:'Дні, коли прямий поїзд не їздить (18–20 грудня, 3 січня), система пропонує маршрути з 1 пересадкою. Ціни різко вищі: 2 000+ SEK.',
-  stops:'Маршрут сайт не розписує: пересадка на сайті продажу видна на кроці вибору.',
+  stops:'Пересадку видно на сайті після кнопки Continue. Приклад (3 січня, Гамбург → Стокгольм): пересадка в Мальме (Malmö C), 1 год 03 хв між поїздами.',
   pros:['Є хоч якийсь поїзд у ці дні'],
   cons:['Дорожче за літак (≈ €200 і більше)','Пересадка, довша дорога'],
   how:['Відкрийте boka.snalltaget.se, оберіть дату, на кроці вибору відкрий деталі пересадки.'],
